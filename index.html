@@ -227,6 +227,14 @@
   }
   .disclosure { font-size: 11.5px; color: var(--text-sub); margin-top: 8px; }
 
+  .map-all-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+  .map-all {
+    flex: 1 1 45%; display: inline-flex; align-items: center; justify-content: center;
+    padding: 11px 10px; border-radius: 11px; background: var(--turf-soft);
+    color: var(--turf-text); font-size: 12.5px; font-weight: 800; text-decoration: none;
+    border: 1px solid var(--turf); text-align: center; line-height: 1.3;
+  }
+
   .empty-box {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; padding: 24px 16px; text-align: center;
@@ -378,6 +386,17 @@
         <button class="f-btn" data-f="카페">카페</button>
       </div>
 
+      <div class="map-all-row">
+        <a class="map-all" data-reg="보은" data-cat="식당" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%EC%9D%8D%20%EB%A7%9B%EC%A7%91">🗺️ 보은 맛집 전체 보기</a>
+        <a class="map-all" data-reg="보은" data-cat="카페" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%EC%9D%8D%20%EC%B9%B4%ED%8E%98">☕ 보은 카페 전체 보기</a>
+        <a class="map-all" data-reg="금산" data-cat="식당" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%EC%9D%8D%20%EB%A7%9B%EC%A7%91">🗺️ 금산 맛집 전체 보기</a>
+        <a class="map-all" data-reg="금산" data-cat="카페" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%EC%9D%8D%20%EC%B9%B4%ED%8E%98">☕ 금산 카페 전체 보기</a>
+        <a class="map-all" data-reg="대구" data-cat="식당" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%95%99%EC%A0%95%EB%8F%99%20%EB%A7%9B%EC%A7%91">🗺️ 학정동 맛집 전체 보기</a>
+        <a class="map-all" data-reg="대구" data-cat="카페" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%95%99%EC%A0%95%EB%8F%99%20%EC%B9%B4%ED%8E%98">☕ 학정동 카페 전체 보기</a>
+        <a class="map-all" data-reg="목포" data-cat="식당" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%ED%95%98%EB%8B%B9%20%EB%A7%9B%EC%A7%91">🗺️ 하당 맛집 전체 보기</a>
+        <a class="map-all" data-reg="목포" data-cat="카페" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EC%B9%B4%ED%8E%98">☕ 목포 카페 전체 보기</a>
+      </div>
+
       <!-- BOEUN FOOD -->
       <div class="place-card food-item" data-reg="보은" data-kind="식당">
         <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">김천식당</div><div class="place-rating">★ 4.0 · 한식 (리뷰 724)</div><div class="place-meta">보은읍 삼산로1길 25-4 · 매일 10:00~21:00<br/>📞 043-543-1413</div></div></div>
@@ -405,6 +424,44 @@
         <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%B9%B4%ED%8E%98%EC%98%A4%EC%8A%88">네이버 지도 열기</a><a class="btn-tel" href="tel:0435425442">전화</a></div>
       </div>
 
+
+      <div class="place-card food-item" data-reg="보은" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍚</div><div class="place-info"><div class="place-name">장터</div><div class="place-rating">★ 4.7 · 음식점 (리뷰 29)</div><div class="place-meta">보은읍 이평리 152-2 · 평일 09:00~21:00 · 주말 11:00~20:00<br/>📞 043-542-3838</div></div></div>
+        <div class="place-tip-pill">구장에서 약 0.4km · 평일 9시 오픈이라 아침 경기 전 식사 가능</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%9E%A5%ED%84%B0">네이버 지도 열기</a><a class="btn-tel" href="tel:0435423838">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">울엄마양평해장국 보은점</div><div class="place-rating">★ 4.1 · 해장국 (리뷰 161)</div><div class="place-meta">보은읍 뱃들3길 14 · 매일 07:00~21:00<br/>📞 043-543-4585</div></div></div>
+        <div class="place-tip-pill">구장에서 약 0.5km · 7시 오픈, 1경기 전 아침 국물 한 그릇</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%9A%B8%EC%97%84%EB%A7%88%EC%96%91%ED%8F%89%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EB%B3%B4%EC%9D%80%EC%A0%90">네이버 지도 열기</a><a class="btn-tel" href="tel:0435434585">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🥢</div><div class="place-info"><div class="place-name">고바우순대</div><div class="place-rating">★ 4.1 · 순대국 (리뷰 144)</div><div class="place-meta">보은읍 삼산로1길 25-3 · 매일 10:30~21:00<br/>📞 043-544-4805</div></div></div>
+        <div class="place-tip-pill">김천식당 바로 옆 순대국집 · 경기 사이 빠른 한 끼</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EA%B3%A0%EB%B0%94%EC%9A%B0%EC%88%9C%EB%8C%80">네이버 지도 열기</a><a class="btn-tel" href="tel:0435444805">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍜</div><div class="place-info"><div class="place-name">능이칼국수</div><div class="place-rating">★ 4.1 · 칼국수 (리뷰 538)</div><div class="place-meta">보은읍 성족2길 41 · 매일 10:00~22:00</div></div></div>
+        <div class="place-tip-pill">리뷰 538개 · 아이와 먹기 편한 칼국수, 밤 10시까지 영업</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EB%8A%A5%EC%9D%B4%EC%B9%BC%EA%B5%AD%EC%88%98">네이버 지도 열기</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🥩</div><div class="place-info"><div class="place-name">청년고기장수 보은점</div><div class="place-rating">★ 4.7 · 고기구이 (리뷰 35)</div><div class="place-meta">보은읍 교사삼산길 17 · 12:00~21:00 · 화요일 휴무<br/>📞 043-543-9289</div></div></div>
+        <div class="place-tip-pill">대회 마지막 날 팀 뒤풀이용 · 화요일 휴무, 12시 오픈</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%B2%AD%EB%85%84%EA%B3%A0%EA%B8%B0%EC%9E%A5%EC%88%98%20%EB%B3%B4%EC%9D%80%EC%A0%90">네이버 지도 열기</a><a class="btn-tel" href="tel:0435439289">전화</a></div>
+      </div>
+
+      <div class="place-card food-item" data-reg="보은" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">봄날BOMNAL</div><div class="place-rating">★ 4.2 · 카페 (리뷰 48)</div><div class="place-meta">보은읍 이평리 122-11<br/>📞 043-544-7777</div></div></div>
+        <div class="place-tip-pill">구장에서 약 0.7km · 영업시간이 걸리면 전화로 확인</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EB%B4%84%EB%82%A0BOMNAL">네이버 지도 열기</a><a class="btn-tel" href="tel:0435447777">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">🏺</div><div class="place-info"><div class="place-name">갤러리카페 도자기정원</div><div class="place-rating">★ 4.3 · 카페 (리뷰 44)</div><div class="place-meta">보은읍 누청리 148-2</div></div></div>
+        <div class="place-tip-pill">갤러리 겸 카페 · 구장에서 약 3km, 지도에서 영업 확인</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EA%B0%A4%EB%9F%AC%EB%A6%AC%EC%B9%B4%ED%8E%98%20%EB%8F%84%EC%9E%90%EA%B8%B0%EC%A0%95%EC%9B%90">네이버 지도 열기</a></div>
+      </div>
+
       <!-- GEUMSAN FOOD -->
       <div class="place-card food-item" data-reg="금산" data-kind="식당">
         <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">원골식당</div><div class="place-rating">★ 3.9 · 한식/어죽 (리뷰 659)</div><div class="place-meta">금산군 제원면 천내리 254-1 · 24시간 영업<br/>📞 041-752-2638</div></div></div>
@@ -427,6 +484,49 @@
         <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%ED%8B%B0%EB%82%B4%EB%8B%A4">네이버 지도 열기</a><a class="btn-tel" href="tel:0417534414">전화</a></div>
       </div>
 
+
+      <div class="place-card food-item" data-reg="금산" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🌿</div><div class="place-info"><div class="place-name">삼원가든</div><div class="place-rating">★ 4.3 · 음식점 (리뷰 29)</div><div class="place-meta">남일면 마장리 726-2 · 매일 10:00~21:00<br/>📞 041-754-3121</div></div></div>
+        <div class="place-tip-pill">구장에서 가장 가까운 식당권(약 5.8km) · 10시부터 운영</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EC%82%BC%EC%9B%90%EA%B0%80%EB%93%A0">네이버 지도 열기</a><a class="btn-tel" href="tel:0417543121">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🥩</div><div class="place-info"><div class="place-name">금산한우갤러리</div><div class="place-rating">★ 3.9 · 한우 (리뷰 282)</div><div class="place-meta">남일면 황풍리 13 · 매일 11:00~20:30<br/>📞 041-751-8877</div></div></div>
+        <div class="place-tip-pill">리뷰 282개 · 구장에서 읍내로 가는 길목(약 7.4km)</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EA%B8%88%EC%82%B0%ED%95%9C%EC%9A%B0%EA%B0%A4%EB%9F%AC%EB%A6%AC">네이버 지도 열기</a><a class="btn-tel" href="tel:0417518877">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">금산양평해장국</div><div class="place-rating">★ 4.2 · 해장국 (리뷰 90)</div><div class="place-meta">금산읍 신대리 426-5 · 06:30~20:00 · 일요일 휴무<br/>📞 041-753-7401</div></div></div>
+        <div class="place-tip-pill">6시 30분 오픈 · 일요일 휴무라 주말 마지막 날은 피하기</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EA%B8%88%EC%82%B0%EC%96%91%ED%8F%89%ED%95%B4%EC%9E%A5%EA%B5%AD">네이버 지도 열기</a><a class="btn-tel" href="tel:0417537401">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍚</div><div class="place-info"><div class="place-name">봉순이네</div><div class="place-rating">★ 4.7 · 음식점 (리뷰 46)</div><div class="place-meta">금산읍 중도리 39-24<br/>📞 041-754-2345</div></div></div>
+        <div class="place-tip-pill">금산읍내 ★4.7 · 영업시간이 걸리면 전화로 확인</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EB%B4%89%EC%88%9C%EC%9D%B4%EB%84%A4">네이버 지도 열기</a><a class="btn-tel" href="tel:0417542345">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍱</div><div class="place-info"><div class="place-name">박가네집</div><div class="place-rating">★ 4.3 · 음식점 (리뷰 177)</div><div class="place-meta">금산읍 남사직6길 33 · 매일 11:00~20:30<br/>📞 041-753-8033</div></div></div>
+        <div class="place-tip-pill">리뷰 177개 · 읍내에서 11시부터 저녁 8시 반까지</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EB%B0%95%EA%B0%80%EB%84%A4%EC%A7%91">네이버 지도 열기</a><a class="btn-tel" href="tel:0417538033">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🥢</div><div class="place-info"><div class="place-name">금산영동순대</div><div class="place-rating">★ 4.2 · 순대국 (리뷰 175)</div><div class="place-meta">금산읍 중도리 225-1 · 매일 11:00~20:00<br/>📞 041-751-5335</div></div></div>
+        <div class="place-tip-pill">금산읍 중앙 순대국 · 11시 오픈, 아이와 무난한 국물</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EA%B8%88%EC%82%B0%EC%98%81%EB%8F%99%EC%88%9C%EB%8C%80">네이버 지도 열기</a><a class="btn-tel" href="tel:0417515335">전화</a></div>
+      </div>
+
+      <div class="place-card food-item" data-reg="금산" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">카페흰바우</div><div class="place-rating">★ 4.5 · 카페 (리뷰 34)</div><div class="place-meta">부리면 창평3길 4 · 매일 11:00~19:00</div></div></div>
+        <div class="place-tip-pill">부리면 흰바우 계곡 카페 · 11시~19시, 구장에서 약 8.2km</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EC%B9%B4%ED%8E%98%ED%9D%B0%EB%B0%94%EC%9A%B0">네이버 지도 열기</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">🧁</div><div class="place-info"><div class="place-name">카페카리타스</div><div class="place-rating">★ 4.3 · 카페 (리뷰 52)</div><div class="place-meta">금산읍 남사직2길 38 · 매일 11:00~21:00<br/>📞 041-752-3859</div></div></div>
+        <div class="place-tip-pill">금산읍내 카페 · 11시~21시, 경기 후 아이 간식</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EC%B9%B4%ED%8E%98%EC%B9%B4%EB%A6%AC%ED%83%80%EC%8A%A4">네이버 지도 열기</a><a class="btn-tel" href="tel:0417523859">전화</a></div>
+      </div>
+
       <!-- DAEGU FOOD -->
       <div class="place-card food-item" data-reg="대구" data-kind="식당">
         <div class="place-row-top"><div class="place-thumb">🍜</div><div class="place-info"><div class="place-name">면식당 대구보건대점</div><div class="place-rating">★ 5.0 · 면요리 (리뷰 141)</div><div class="place-meta">대구 북구 태전동 976 · 매일 10:00~21:00<br/>📞 053-262-7040</div></div></div>
@@ -437,6 +537,54 @@
         <div class="place-row-top"><div class="place-thumb">🥩</div><div class="place-info"><div class="place-name">모든식육식당</div><div class="place-rating">★ 4.7 · 고기/한식 (리뷰 6)</div><div class="place-meta">대구 북구 학정동로13길 10 · 11~15시 / 17~23시<br/>📞 053-710-4400</div></div></div>
         <div class="place-tip-pill">브레이크타임(15~17시) 주의 · 대회 후 팀 회식</div>
         <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%AA%A8%EB%93%A0%EC%8B%9D%EC%9C%A1%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0537104400">전화</a></div>
+      </div>
+
+
+      <div class="place-card food-item" data-reg="대구" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍚</div><div class="place-info"><div class="place-name">옻골기와집</div><div class="place-rating">★ 4.3 · 음식점 (리뷰 74)</div><div class="place-meta">북구 학정동 109 · 매일 11:00~21:30<br/>📞 053-311-0350</div></div></div>
+        <div class="place-tip-pill">구장에서 약 0.7km · 11시~21시 30분, 경기 후 저녁까지</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EC%98%BB%EA%B3%A8%EA%B8%B0%EC%99%80%EC%A7%91">네이버 지도 열기</a><a class="btn-tel" href="tel:0533110350">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="대구" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🐟</div><div class="place-info"><div class="place-name">원조어탕 학정점</div><div class="place-rating">★ 4.5 · 어탕 (리뷰 308)</div><div class="place-meta">북구 학정동 872-1 · 매일 08:40~21:00<br/>📞 053-325-2606</div></div></div>
+        <div class="place-tip-pill">구장에서 약 1.5km · 8시 40분 오픈이라 아침 경기 전 들르기 좋음</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EC%9B%90%EC%A1%B0%EC%96%B4%ED%83%95%20%ED%95%99%EC%A0%95%EC%A0%90">네이버 지도 열기</a><a class="btn-tel" href="tel:0533252606">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="대구" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">24시전주명가콩나물국밥</div><div class="place-rating">★ 4.0 · 국밥 (리뷰 257)</div><div class="place-meta">북구 태전동 940 · 06:00~24:00<br/>📞 053-324-8589</div></div></div>
+        <div class="place-tip-pill">24시간 국밥 · 새벽 출발 원정의 아침 식사 해결</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%2024%EC%8B%9C%EC%A0%84%EC%A3%BC%EB%AA%85%EA%B0%80%EC%BD%A9%EB%82%98%EB%AC%BC%EA%B5%AD%EB%B0%A5">네이버 지도 열기</a><a class="btn-tel" href="tel:0533248589">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="대구" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍱</div><div class="place-info"><div class="place-name">백두산식당</div><div class="place-rating">★ 4.4 · 음식점 (리뷰 99)</div><div class="place-meta">북구 태전동 976-3 · 매일 10:00~21:00<br/>📞 053-322-9488</div></div></div>
+        <div class="place-tip-pill">보건대 앞 · 리뷰 99개, 10시부터 21시까지</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%B0%B1%EB%91%90%EC%82%B0%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0533229488">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="대구" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍜</div><div class="place-info"><div class="place-name">해장님감자탕 태전점</div><div class="place-rating">★ 4.3 · 감자탕 (리뷰 543)</div><div class="place-meta">북구 태전1동 409-21 · 07:00~24:00<br/>📞 053-325-5995</div></div></div>
+        <div class="place-tip-pill">리뷰 543개 · 7시 오픈, 추운 날 국물 식사</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%95%B4%EC%9E%A5%EB%8B%98%EA%B0%90%EC%9E%90%ED%83%95%20%ED%83%9C%EC%A0%84%EC%A0%90">네이버 지도 열기</a><a class="btn-tel" href="tel:0533255995">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="대구" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🥡</div><div class="place-info"><div class="place-name">황룡</div><div class="place-rating">★ 4.1 · 음식점 (리뷰 311)</div><div class="place-meta">북구 태전로 38 · 11:00~21:00 · 월요일 15:00까지<br/>📞 053-324-5425</div></div></div>
+        <div class="place-tip-pill">리뷰 311개 · 월요일은 15시 마감이라 월요일 대회 땐 주의</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%99%A9%EB%A3%A1">네이버 지도 열기</a><a class="btn-tel" href="tel:0533245425">전화</a></div>
+      </div>
+
+      <div class="place-card food-item" data-reg="대구" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">라운드라운드</div><div class="place-rating">★ 4.5 · 카페 (리뷰 121)</div><div class="place-meta">북구 학정로 550 · 09:00~22:00 · 일요일 휴무<br/>📞 053-323-7234</div></div></div>
+        <div class="place-tip-pill">구장에서 약 0.4km · 9시 오픈, 일요일 휴무</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%9D%BC%EC%9A%B4%EB%93%9C">네이버 지도 열기</a><a class="btn-tel" href="tel:0533237234">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="대구" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">그녀의커피이야기</div><div class="place-rating">★ 4.2 · 카페 (리뷰 235)</div><div class="place-meta">북구 학정동 941-1 · 매일 10:00~22:00<br/>📞 053-321-2921</div></div></div>
+        <div class="place-tip-pill">리뷰 235개 · 구장에서 가까운 대기용 카페</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EA%B7%B8%EB%85%80%EC%9D%98%EC%BB%A4%ED%94%BC%EC%9D%B4%EC%95%BC%EA%B8%B0">네이버 지도 열기</a><a class="btn-tel" href="tel:0533212921">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="대구" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">🥐</div><div class="place-info"><div class="place-name">마고플레인 대구태전점</div><div class="place-rating">★ 4.3 · 카페 (리뷰 79)</div><div class="place-meta">북구 태전동 1073-1 · 매일 09:00~23:00</div></div></div>
+        <div class="place-tip-pill">태전동 대형 카페 · 9시~23시, 가족 대기 편함</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%A7%88%EA%B3%A0%ED%94%8C%EB%A0%88%EC%9D%B8%20%EB%8C%80%EA%B5%AC%ED%83%9C%EC%A0%84%EC%A0%90">네이버 지도 열기</a></div>
       </div>
 
       <!-- MOKPO FOOD -->
@@ -455,10 +603,63 @@
         <div class="place-tip-pill">넓은 오션뷰 카페 · 경기 후 가족 휴식 추천</div>
         <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EB%8C%80%EB%B0%98%EB%8F%99201">네이버 지도 열기</a></div>
       </div>
+
+      <div class="place-card food-item" data-reg="목포" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍚</div><div class="place-info"><div class="place-name">남경회관(하당)</div><div class="place-rating">★ 3.9 · 음식점 (리뷰 710)</div><div class="place-meta">상동 956-9 · 매일 10:00~21:00</div></div></div>
+        <div class="place-tip-pill">리뷰 710개 하당 대표 식당 · 10시부터 21시까지</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EB%82%A8%EA%B2%BD%ED%9A%8C%EA%B4%80%28%ED%95%98%EB%8B%B9%29">네이버 지도 열기</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍱</div><div class="place-info"><div class="place-name">목향 한정식</div><div class="place-rating">★ 4.7 · 한정식 (리뷰 84)</div><div class="place-meta">신흥로69번길 2 · 매일 11:00~22:00<br/>📞 050-71403-8781</div></div></div>
+        <div class="place-tip-pill">학부모 여러 명이 앉기 좋은 한정식 · 예약은 전화로 확인</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EB%AA%A9%ED%96%A5%20%ED%95%9C%EC%A0%95%EC%8B%9D">네이버 지도 열기</a><a class="btn-tel" href="tel:050714038781">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">하당먹거리</div><div class="place-rating">★ 4.4 · 음식점 (리뷰 347)</div><div class="place-meta">신흥로 98 · 11:30~15:00 / 17:00~23:00 · 화요일 휴무<br/>📞 061-283-1738</div></div></div>
+        <div class="place-tip-pill">점심 11시 반~3시 · 화요일 휴무, 브레이크타임 있음</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%ED%95%98%EB%8B%B9%EB%A8%B9%EA%B1%B0%EB%A6%AC">네이버 지도 열기</a><a class="btn-tel" href="tel:0612831738">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🐙</div><div class="place-info"><div class="place-name">독천식당</div><div class="place-rating">★ 3.7 · 낙지 (리뷰 2,196)</div><div class="place-meta">호남로64번길 3-1 · 11:00~15:00 / 17:00~21:00<br/>📞 061-242-6528</div></div></div>
+        <div class="place-tip-pill">리뷰 2,196개 목포 낙지 노포 · 점심·저녁 브레이크타임 있음</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EB%8F%85%EC%B2%9C%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0612426528">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍚</div><div class="place-info"><div class="place-name">해빔</div><div class="place-rating">★ 4.2 · 음식점 (리뷰 660)</div><div class="place-meta">상동 1153-12 · 매일 11:00~21:00<br/>📞 061-282-2770</div></div></div>
+        <div class="place-tip-pill">리뷰 660개 하당 식당 · 11시~21시</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%ED%95%B4%EB%B9%94">네이버 지도 열기</a><a class="btn-tel" href="tel:0612822770">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍜</div><div class="place-info"><div class="place-name">전주현대옥 목포하당점</div><div class="place-rating">★ 3.9 · 국밥 (리뷰 297)</div><div class="place-meta">평화로101번길 11 · 24시간<br/>📞 061-282-2830</div></div></div>
+        <div class="place-tip-pill">24시간 콩나물국밥 · 새벽 출발 원정 아침 해결</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EC%A0%84%EC%A3%BC%ED%98%84%EB%8C%80%EC%98%A5%20%EB%AA%A9%ED%8F%AC%ED%95%98%EB%8B%B9%EC%A0%90">네이버 지도 열기</a><a class="btn-tel" href="tel:0612822830">전화</a></div>
+      </div>
+
+      <div class="place-card food-item" data-reg="목포" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">SUKSAN(석산)</div><div class="place-rating">★ 4.5 · 카페 (리뷰 503)</div><div class="place-meta">고하대로 588 · 10:00~22:00 · 주말 09:00~<br/>📞 1533-2302</div></div></div>
+        <div class="place-tip-pill">리뷰 503개 · 10시~22시, 경기 사이 대기용</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20SUKSAN%28%EC%84%9D%EC%82%B0%29">네이버 지도 열기</a><a class="btn-tel" href="tel:15332302">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">커피창고로</div><div class="place-rating">★ 4.5 · 카페 (리뷰 364)</div><div class="place-meta">상동 1147-7 · 매일 10:00~22:00<br/>📞 061-284-7439</div></div></div>
+        <div class="place-tip-pill">하당 중심 대형 카페 · 10시~22시</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EC%BB%A4%ED%94%BC%EC%B0%BD%EA%B3%A0%EB%A1%9C">네이버 지도 열기</a><a class="btn-tel" href="tel:0612847439">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">🏛️</div><div class="place-info"><div class="place-name">가비1935</div><div class="place-rating">★ 4.3 · 카페 (리뷰 273)</div><div class="place-meta">대의동3가 4-4 · 매일 10:00~21:00<br/>📞 061-242-7010</div></div></div>
+        <div class="place-tip-pill">원도심 근대건축 카페 · 관광 겸 방문하기 좋음</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EA%B0%80%EB%B9%841935">네이버 지도 열기</a><a class="btn-tel" href="tel:0612427010">전화</a></div>
+      </div>
     </div>
 
     <!-- Topic: Stay (All static DOM cards with real href) -->
     <div id="topic-stay" class="hidden">
+      <div class="map-all-row">
+        <a class="map-all" data-reg="보은" data-cat="숙박" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%EC%9D%8D%20%EC%88%99%EB%B0%95">🏨 보은 숙박 전체 보기</a>
+        <a class="map-all" data-reg="금산" data-cat="숙박" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%EC%9D%8D%20%EC%88%99%EB%B0%95">🏨 금산 숙박 전체 보기</a>
+        <a class="map-all" data-reg="대구" data-cat="숙박" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EA%B3%A1%20%ED%98%B8%ED%85%94">🏨 칠곡·학정동 숙박 전체 보기</a>
+        <a class="map-all" data-reg="목포" data-cat="숙박" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%ED%95%98%EB%8B%B9%20%ED%98%B8%ED%85%94">🏨 목포 하당 숙박 전체 보기</a>
+      </div>
       <div class="place-card stay-item" data-reg="보은">
         <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">백송리조트호텔</div><div class="place-rating">★ 4.1 · 리조트/호텔 (리뷰 15)</div><div class="place-meta">📍 보은읍 어암리 306-1<br/>📞 043-544-4496</div></div></div>
         <div class="place-tip-pill">스포츠파크 바로 인접 · 팀 단체 숙박 문의 다수</div>
@@ -468,6 +669,22 @@
         <div class="place-row-top"><div class="place-thumb">🏡</div><div class="place-info"><div class="place-name">노을지는풍경</div><div class="place-rating">★ 4.0 · 숙박 (리뷰 9)</div><div class="place-meta">📍 보은읍 이평리 103-4</div></div></div>
         <div class="place-tip-pill">읍내 먹거리·카페 인접 · 가족 단위 숙박</div>
         <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EB%85%B8%EC%9D%84%EC%A7%80%EB%8A%94%ED%92%8D%EA%B2%BD">네이버 지도 열기</a></div>
+      </div>
+
+      <div class="place-card stay-item" data-reg="보은">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">말티 무인텔</div><div class="place-rating">★ 4.4 · 모텔 (리뷰 92)</div><div class="place-meta">보은읍 누청리 296-10 · 24시간<br/>📞 043-542-5955</div></div></div>
+        <div class="place-tip-pill">24시간 체크인 · 읍내에서 약 2.1km</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EB%A7%90%ED%8B%B0%20%EB%AC%B4%EC%9D%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:0435425955">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="보은">
+        <div class="place-row-top"><div class="place-thumb">🏩</div><div class="place-info"><div class="place-name">산토리니</div><div class="place-rating">★ 3.9 · 모텔 (리뷰 181)</div><div class="place-meta">보은읍 삼산로1길 11-5<br/>📞 043-542-2259</div></div></div>
+        <div class="place-tip-pill">리뷰 181개 · 읍내 식당가 도보권</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%82%B0%ED%86%A0%EB%A6%AC%EB%8B%88">네이버 지도 열기</a><a class="btn-tel" href="tel:0435422259">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="보은">
+        <div class="place-row-top"><div class="place-thumb">⛺</div><div class="place-info"><div class="place-name">보은글램핑</div><div class="place-rating">★ 4.1 · 글램핑 (리뷰 99)</div><div class="place-meta">속리산면 중판리 170-1 · 24시간<br/>📞 010-3686-6237</div></div></div>
+        <div class="place-tip-pill">가족 단위 글램핑 · 속리산 방면 약 6.7km</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EB%B3%B4%EC%9D%80%EA%B8%80%EB%9E%A8%ED%95%91">네이버 지도 열기</a><a class="btn-tel" href="tel:01036866237">전화</a></div>
       </div>
       <div class="place-card stay-item" data-reg="금산">
         <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">The숲 무인호텔</div><div class="place-rating">★ 4.0 · 숙박 (리뷰 8)</div><div class="place-meta">📍 금산군 대둔산로 75-20<br/>📞 050-35051-6700</div></div></div>
@@ -479,10 +696,42 @@
         <div class="place-tip-pill">금산 남부권 인접 대형 호텔 · 가족·팀 단위 쾌적</div>
         <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EB%91%94%EC%82%B0%ED%98%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:0632631260">전화</a></div>
       </div>
+
+      <div class="place-card stay-item" data-reg="금산">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">금산인삼호텔</div><div class="place-rating">★ 3.8 · 호텔 (리뷰 82)</div><div class="place-meta">금산읍 인삼광장로 47<br/>📞 041-753-0316</div></div></div>
+        <div class="place-tip-pill">금산읍내 호텔 · 인삼시장 인접, 구장에서 약 8km</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EA%B8%88%EC%82%B0%EC%9D%B8%EC%82%BC%ED%98%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:0417530316">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="금산">
+        <div class="place-row-top"><div class="place-thumb">🏡</div><div class="place-info"><div class="place-name">스테이인터뷰 금산</div><div class="place-rating">★ 4.7 · 펜션 (리뷰 17)</div><div class="place-meta">진산면 삼가리 176<br/>📞 010-8072-4866</div></div></div>
+        <div class="place-tip-pill">★4.7 독채형 · 진산면 방면 약 15.5km</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EA%B8%88%EC%82%B0">네이버 지도 열기</a><a class="btn-tel" href="tel:01080724866">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="금산">
+        <div class="place-row-top"><div class="place-thumb">🏡</div><div class="place-info"><div class="place-name">그림이야기책펜션</div><div class="place-rating">★ 4.3 · 펜션 (리뷰 46)</div><div class="place-meta">진산면 진산로 872-11<br/>📞 041-753-6750</div></div></div>
+        <div class="place-tip-pill">리뷰 46개 · 팀 단위 예약은 전화로 확인</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EA%B7%B8%EB%A6%BC%EC%9D%B4%EC%95%BC%EA%B8%B0%EC%B1%85%ED%8E%9C%EC%85%98">네이버 지도 열기</a><a class="btn-tel" href="tel:0417536750">전화</a></div>
+      </div>
+
       <div class="place-card stay-item" data-reg="대구">
-        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">대구 북구·칠곡역 주변 숙소</div><div class="place-rating">당일 원정 권장</div><div class="place-meta">📍 대구 북구 칠곡지구 일대</div></div></div>
-        <div class="place-tip-pill">타 지역 원정 시 칠곡역 주변이 식당·주차 편리</div>
-        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EA%B3%A1%EC%97%AD%20%ED%98%B8%ED%85%94">네이버 지도 열기</a></div>
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">스위트호텔</div><div class="place-rating">★ 4.1 · 호텔 (리뷰 12)</div><div class="place-meta">북구 동천동 897-3<br/>📞 050-35050-8126</div></div></div>
+        <div class="place-tip-pill">구장에서 가장 가까운 호텔(약 1.6km)</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EC%8A%A4%EC%9C%84%ED%8A%B8%ED%98%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:050350508126">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="대구">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">호텔 루바토</div><div class="place-rating">★ 4.5 · 호텔 (리뷰 43)</div><div class="place-meta">북구 칠곡중앙대로 207 · 24시간<br/>📞 053-312-4452</div></div></div>
+        <div class="place-tip-pill">칠곡 중심 · 24시간 데스크, 식당가 도보권</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%98%B8%ED%85%94%20%EB%A3%A8%EB%B0%94%ED%86%A0">네이버 지도 열기</a><a class="btn-tel" href="tel:0533124452">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="대구">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">호텔 헤리티지</div><div class="place-rating">★ 3.3 · 호텔 (리뷰 63)</div><div class="place-meta">북구 서변동 1779-8</div></div></div>
+        <div class="place-tip-pill">서변동 · 금호강 방면, 차량 이동 편리</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%98%B8%ED%85%94%20%ED%97%A4%EB%A6%AC%ED%8B%B0%EC%A7%80">네이버 지도 열기</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="대구">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">호텔 인터불고 엑스코</div><div class="place-rating">★ 3.8 · 호텔 (리뷰 2,671)</div><div class="place-meta">북구 유통단지로 80 · 24시간<br/>📞 053-380-0114</div></div></div>
+        <div class="place-tip-pill">리뷰 2,671개 대형 호텔 · 엑스코 인접, 단체 수용 가능</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%98%B8%ED%85%94%20%EC%9D%B8%ED%84%B0%EB%B6%88%EA%B3%A0%20%EC%97%91%EC%8A%A4%EC%BD%94">네이버 지도 열기</a><a class="btn-tel" href="tel:0533800114">전화</a></div>
       </div>
       <div class="place-card stay-item" data-reg="목포">
         <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">목포 호텔 드메르</div><div class="place-rating">★ 4.3 · 호텔 (리뷰 99)</div><div class="place-meta">📍 목포시 부흥동 통일대로 10<br/>📞 061-287-2200</div></div></div>
@@ -493,6 +742,22 @@
         <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">브라운도트호텔 목포갓바위점</div><div class="place-rating">★ 4.2 · 호텔 (리뷰 45)</div><div class="place-meta">📍 목포시 미항로 14</div></div></div>
         <div class="place-tip-pill">갓바위·하당 인접 · 깔끔한 가족 숙박</div>
         <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EB%B8%8C%EB%9D%BC%EC%9A%B4%EB%8F%84%ED%8A%B8%ED%98%B8%ED%85%94%20%EA%B0%93%EB%B0%94%EC%9C%84">네이버 지도 열기</a></div>
+      </div>
+
+      <div class="place-card stay-item" data-reg="목포">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">에코 호텔</div><div class="place-rating">★ 4.2 · 호텔 (리뷰 229)</div><div class="place-meta">비파로 124번길 11<br/>📞 010-3035-7535</div></div></div>
+        <div class="place-tip-pill">구장에서 가장 가까운 호텔(약 3.3km)</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EC%97%90%EC%BD%94%20%ED%98%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:01030357535">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="목포">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">호텔야자 목포평화광장점</div><div class="place-rating">★ 4.6 · 호텔 (리뷰 88)</div><div class="place-meta">하당남부로61번길 3<br/>📞 061-283-7171</div></div></div>
+        <div class="place-tip-pill">★4.6 · 평화광장 인접, 식당가 도보권</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%ED%98%B8%ED%85%94%EC%95%BC%EC%9E%90%20%EB%AA%A9%ED%8F%AC%ED%8F%89%ED%99%94%EA%B4%91%EC%9E%A5%EC%A0%90">네이버 지도 열기</a><a class="btn-tel" href="tel:0612837171">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="목포">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">폰타나비치호텔</div><div class="place-rating">★ 4.1 · 호텔 (리뷰 417)</div><div class="place-meta">평화로 69<br/>📞 061-288-7000</div></div></div>
+        <div class="place-tip-pill">리뷰 417개 · 바다 쪽 대형 호텔, 가족 숙박</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%ED%8F%B0%ED%83%80%EB%82%98%EB%B9%84%EC%B9%98%ED%98%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:0612887000">전화</a></div>
       </div>
     </div>
 
@@ -674,6 +939,7 @@ function openStep5() {
     filterFood(t.regionKey);
   } else if (state.topic === "stay") {
     document.querySelectorAll(".stay-item").forEach(el => el.classList.toggle("hidden", el.dataset.reg !== t.regionKey));
+    syncMapLinks();
   } else if (state.topic === "pack") {
     syncPack();
   } else if (state.topic === "tip") {
@@ -688,6 +954,16 @@ function filterFood(regKey) {
     const matchReg = el.dataset.reg === regKey;
     const matchKind = state.foodFilter === "전체" || el.dataset.kind === state.foodFilter;
     el.classList.toggle("hidden", !(matchReg && matchKind));
+  });
+  syncMapLinks();
+}
+
+function syncMapLinks() {
+  const t = TOURNAMENTS.find(x => x.id === state.selectedId) || TOURNAMENTS[0];
+  document.querySelectorAll(".map-all").forEach(a => {
+    const catOk = a.dataset.cat === "숙박" ? state.topic === "stay"
+      : state.topic === "food" && (state.foodFilter === "전체" || state.foodFilter === a.dataset.cat);
+    a.classList.toggle("hidden", !(a.dataset.reg === t.regionKey && catOk));
   });
 }
 
