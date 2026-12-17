@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>유소년 축구 원정 가이드</title>
+<style>
+  :root {
+    --bg: #f7faf8;
+    --surface: #ffffff;
+    --surface-sub: #f0f4f1;
+    --text: #111813;
+    --text-sub: #647268;
+    --border: #e4ebe6;
+    --turf: #167942;
+    --turf-soft: #e6f4ec;
+    --turf-text: #126939;
+    --amber: #e07b00;
+    --shadow: 0 3px 14px rgba(17, 40, 25, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1411;
+      --surface: #18201b;
+      --surface-sub: #212c25;
+      --text: #eef3ef;
+      --text-sub: #9eb0a3;
+      --border: #2a372e;
+      --turf: #1b874b;
+      --turf-soft: #173324;
+      --turf-text: #7be0a7;
+      --amber: #f59e0b;
+      --shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px; line-height: 1.45; min-height: 100%;
+  }
+  body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 0 18px; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px 8px; max-width: 600px; margin: 0 auto;
+  }
+  .back-btn {
+    border: none; background: transparent; color: var(--text);
+    font-size: 14px; font-weight: 700; padding: 6px 2px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .step-dots { display: flex; gap: 5px; align-items: center; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 999px;
+    background: var(--border); transition: width 0.2s, background 0.2s;
+  }
+  .dot.active { width: 20px; background: var(--turf); }
+
+  .hidden { display: none !important; }
+
+  .wizard-screen {
+    min-height: calc(100vh - 96px);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px 0 18px;
+  }
+  .pill-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--turf-soft); color: var(--turf-text);
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; margin-bottom: 12px;
+  }
+  .step-title {
+    font-size: 27px; font-weight: 800; line-height: 1.28;
+    margin: 0 0 18px; letter-spacing: -0.02em;
+  }
+  .search-wrap { position: relative; }
+  .search-svg {
+    position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+    color: var(--text-sub); pointer-events: none;
+  }
+  .region-input {
+    width: 100%; padding: 15px 16px 15px 42px;
+    font-size: 16px; font-weight: 600; border-radius: 13px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--text); outline: none; box-shadow: var(--shadow);
+  }
+  .region-input:focus { border-color: var(--turf); }
+  .region-input::placeholder { color: var(--text-sub); font-weight: 500; opacity: 0.75; }
+
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .region-chip {
+    border: none; background: var(--surface-sub); color: var(--text);
+    border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .pitch-art { display: flex; justify-content: center; align-items: center; padding: 26px 0; opacity: 0.9; }
+
+  .primary-btn {
+    width: 100%; padding: 15px; border: none; border-radius: 13px;
+    background: var(--turf); color: #fff; font-size: 16px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(22, 121, 66, 0.22);
+  }
+  .primary-btn:disabled { opacity: 0.38; box-shadow: none; cursor: default; }
+
+  .age-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
+  .age-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 16px 14px; text-align: left;
+    cursor: pointer; box-shadow: var(--shadow); color: var(--text);
+  }
+  .age-main {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 21px; font-weight: 800; color: var(--turf-text);
+  }
+  .age-sub { font-size: 12.5px; color: var(--text-sub); margin-top: 2px; }
+
+  .step-heading { margin: 8px 0 16px; }
+  .step-heading h2 { font-size: 21px; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .step-heading p { margin: 0; font-size: 13.5px; color: var(--text-sub); }
+
+  .schedule-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 15px; padding: 16px; margin-bottom: 11px;
+    box-shadow: var(--shadow); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; text-align: left; width: 100%; color: var(--text);
+  }
+  .s-date { font-size: 12.5px; font-weight: 800; color: var(--turf-text); margin-bottom: 4px; }
+  .s-name { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .s-meta { font-size: 12.5px; color: var(--text-sub); }
+  .s-arrow { font-size: 18px; color: var(--text-sub); flex-shrink: 0; }
+
+  .hero-banner {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; margin: 6px 0 16px;
+    box-shadow: var(--shadow); display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; overflow: hidden;
+  }
+  .hero-banner-text { flex: 1; min-width: 0; }
+  .hero-banner-title { font-size: 18px; font-weight: 800; margin: 4px 0; line-height: 1.3; }
+  .hero-banner-sub { font-size: 12.5px; color: var(--text-sub); }
+
+  .q-row {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px; margin-bottom: 10px;
+    box-shadow: var(--shadow); display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; cursor: pointer;
+    text-align: left; color: var(--text); font-size: 15px; font-weight: 700;
+  }
+  .q-left { display: flex; align-items: center; gap: 10px; }
+  .q-arrow { font-size: 18px; color: var(--text-sub); }
+
+  .filter-row { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+  .f-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-sub);
+    border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .f-btn.active { background: var(--turf); color: #fff; border-color: var(--turf); }
+
+  .place-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .place-row-top { display: flex; gap: 12px; align-items: flex-start; }
+  .place-thumb {
+    width: 58px; height: 58px; border-radius: 12px;
+    background: var(--turf-soft); display: flex; align-items: center;
+    justify-content: center; font-size: 26px; flex-shrink: 0;
+  }
+  .place-info { flex: 1; min-width: 0; }
+  .place-name { font-size: 16px; font-weight: 800; }
+  .place-rating { font-size: 12.5px; font-weight: 700; color: var(--amber); margin-top: 2px; }
+  .place-meta { font-size: 12.5px; color: var(--text-sub); margin-top: 3px; }
+  .place-tip-pill {
+    display: inline-block; margin-top: 10px; padding: 6px 10px;
+    border-radius: 8px; background: var(--turf-soft); color: var(--turf-text);
+    font-size: 12px; font-weight: 700;
+  }
+  .place-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 11px; }
+  .btn-map {
+    display: flex; align-items: center; justify-content: center;
+    padding: 10px 12px; border-radius: 10px;
+    background: var(--turf); color: #fff; font-size: 13.5px; font-weight: 800; text-decoration: none;
+  }
+  .btn-tel {
+    display: flex; align-items: center; justify-content: center;
+    padding: 10px 14px; border-radius: 10px;
+    background: var(--surface-sub); color: var(--text); border: 1px solid var(--border);
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 15px; padding: 14px; margin-bottom: 11px; box-shadow: var(--shadow);
+  }
+  .card-title { font-size: 15px; font-weight: 800; margin: 0 0 8px; }
+  .fact-row {
+    display: flex; justify-content: space-between; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
+  }
+  .fact-row:last-child { border-bottom: none; }
+  .fact-k { color: var(--text-sub); font-weight: 600; flex-shrink: 0; }
+  .fact-v { font-weight: 700; text-align: right; }
+
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 4px; border-bottom: 1px solid var(--border);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-toggle {
+    display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer;
+    background: none; border: none; padding: 0; text-align: left; color: var(--text);
+  }
+  .check-box {
+    width: 21px; height: 21px; border-radius: 6px; border: 2px solid var(--turf);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 13px; font-weight: 800; color: #fff;
+  }
+  .check-item.done .check-box { background: var(--turf); }
+  .check-item.done .check-label { text-decoration: line-through; color: var(--text-sub); }
+  .check-label { flex: 1; font-size: 14px; font-weight: 600; }
+  .coupang-tag {
+    font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 7px;
+    background: var(--turf-soft); color: var(--turf-text); text-decoration: none; white-space: nowrap;
+  }
+  .disclosure { font-size: 11.5px; color: var(--text-sub); margin-top: 8px; }
+
+  .empty-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 16px; text-align: center;
+  }
+  .cta-prompt {
+    display: inline-block; width: 100%; margin-top: 12px; padding: 12px 14px;
+    border-radius: 12px; background: var(--surface); border: 1.5px dashed var(--turf);
+    color: var(--turf-text); font-weight: 700; font-size: 13.5px; text-decoration: none; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <button class="back-btn hidden" id="backBtn">← 뒤로</button>
+  </div>
+  <div class="step-dots" id="stepDots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- STEP 1 -->
+  <section id="step1" class="wizard-screen">
+    <div>
+      <span class="pill-badge">⚽ 원정 매치데이 가이드</span>
+      <h1 class="step-title">대회 지역이 어딘가요?</h1>
+      <div class="search-wrap">
+        <svg class="search-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="regionInput" class="region-input" type="text" placeholder="예: 보은, 금산, 대구, 목포" autocomplete="off" />
+      </div>
+      <div class="chip-row">
+        <button class="region-chip" data-r="보은">보은</button>
+        <button class="region-chip" data-r="금산">금산</button>
+        <button class="region-chip" data-r="대구">대구</button>
+        <button class="region-chip" data-r="목포">목포</button>
+      </div>
+    </div>
+    <div class="pitch-art">
+      <svg width="150" height="94" viewBox="0 0 150 94" fill="none">
+        <path d="M22 44 L75 18 L128 44 L75 70 Z" stroke="#B7C9BD" stroke-width="1.5" fill="none"/>
+        <path d="M48 31 L101 57" stroke="#C7D6CC" stroke-width="1.2"/>
+        <ellipse cx="75" cy="44" rx="14" ry="7" stroke="#B7C9BD" stroke-width="1.2" fill="none"/>
+        <circle cx="96" cy="31" r="9" fill="#FFFFFF" stroke="#4D6355" stroke-width="1.5"/>
+        <polygon points="96,26 100,29 98,34 94,34 92,29" fill="#4D6355"/>
+      </svg>
+    </div>
+    <button id="nextBtn" class="primary-btn" disabled>다음 (연령 선택) →</button>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="step2" class="wizard-screen hidden" style="justify-content:center;">
+    <div>
+      <span class="pill-badge" id="step2Badge">STEP 2</span>
+      <h1 class="step-title">아이 연령대가 어떻게 되나요?</h1>
+      <p style="font-size:13.5px;color:var(--text-sub);margin:-8px 0 20px;">연령에 따라 배정 구장과 참가 가능 대회가 달라져요.</p>
+      <div class="age-grid">
+        <button class="age-card" data-age="U8"><div class="age-main">U8</div><div class="age-sub">초등 1~2학년</div></button>
+        <button class="age-card" data-age="U9"><div class="age-main">U9</div><div class="age-sub">초등 3학년</div></button>
+        <button class="age-card" data-age="U10"><div class="age-main">U10</div><div class="age-sub">초등 4학년</div></button>
+        <button class="age-card" data-age="U11"><div class="age-main">U11</div><div class="age-sub">초등 5학년</div></button>
+        <button class="age-card" data-age="U12"><div class="age-main">U12</div><div class="age-sub">초등 6학년</div></button>
+        <button class="age-card" data-age="U15"><div class="age-main">U15</div><div class="age-sub">중등부</div></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step3" class="hidden">
+    <div class="step-heading">
+      <h2 id="step3Title">대회 일정</h2>
+      <p>2026.12 ~ 2027.02 기준 실제 확인된 일정이에요.</p>
+    </div>
+    <div id="scheduleList"></div>
+    <div id="emptySchedule" class="empty-box hidden">
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px;" id="emptyMsg">등록된 대회가 없어요</div>
+      <div style="font-size:13px;color:var(--text-sub);margin-bottom:14px;">아래 버튼을 누르면 해당 지역·연령 대회를 바로 조사해 추가해 드릴게요.</div>
+      <a class="cta-prompt" href="prompt:유소년 축구 원정 가이드에 새로운 지역과 대회를 추가해 주세요.">+ 대회 추가 요청하기</a>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="step4" class="hidden">
+    <div class="hero-banner">
+      <div class="hero-banner-text">
+        <span class="pill-badge" id="step4Badge" style="margin-bottom:6px;">U10 맞춤 정보</span>
+        <div class="hero-banner-title" id="step4Title">대회명</div>
+        <div class="hero-banner-sub" id="step4Sub">구장 · 일정</div>
+      </div>
+      <svg width="74" height="62" viewBox="0 0 80 68" fill="none" style="flex-shrink:0;">
+        <path d="M10 40 L44 22 L76 38 L42 56 Z" fill="#E6F4EC" stroke="#167942" stroke-width="1.5"/>
+        <circle cx="48" cy="24" r="13" fill="#FFFFFF" stroke="#167942" stroke-width="1.6"/>
+        <polygon points="48,17 54,21 51,28 45,28 42,21" fill="#167942"/>
+      </svg>
+    </div>
+    <button class="q-row" data-topic="matches"><span class="q-left"><span>🏆</span><span>대회 요강과 대진표는 어디서 보나요?</span></span><span class="q-arrow">›</span></button>
+    <button class="q-row" data-topic="stay"><span class="q-left"><span>🏨</span><span>대회장 근처 숙박시설은 어디가 좋을까?</span></span><span class="q-arrow">›</span></button>
+    <button class="q-row" data-topic="food"><span class="q-left"><span>🍚</span><span>주변 식당·카페는 어디 있을까?</span></span><span class="q-arrow">›</span></button>
+    <button class="q-row" data-topic="pack"><span class="q-left"><span>🎒</span><span>원정 준비물은 뭐가 필요할까?</span></span><span class="q-arrow">›</span></button>
+    <button class="q-row" data-topic="tip"><span class="q-left"><span>💡</span><span>이 구장 현장 팁이 궁금해요</span></span><span class="q-arrow">›</span></button>
+  </section>
+
+  <!-- STEP 5 -->
+  <section id="step5" class="hidden">
+    <div class="step-heading">
+      <h2 id="step5Title">상세 정보</h2>
+      <p id="step5Sub">대회명</p>
+    </div>
+
+    <!-- Topic: Matches (Static links per tournament) -->
+    <div id="topic-matches" class="hidden">
+      <div class="card">
+        <div class="card-title">📋 공식 대회 정보</div>
+        <div class="fact-row"><span class="fact-k">일정</span><span class="fact-v" id="mDate"></span></div>
+        <div class="fact-row"><span class="fact-k">구장</span><span class="fact-v" id="mPitch"></span></div>
+        <div class="fact-row"><span class="fact-k">주최</span><span class="fact-v" id="mHost"></span></div>
+        <div class="fact-row"><span class="fact-k">참가 기준</span><span class="fact-v" id="mRule"></span></div>
+        <div class="fact-row"><span class="fact-k">상태</span><span class="fact-v" id="mStatus" style="color:var(--turf-text);"></span></div>
+        <div style="margin-top:12px;">
+          <a class="btn-map official-link hidden" data-t="daegu-fieldcup" href="https://timo-play.com/">🔗 티모(TMO) 대회 공지 보기</a>
+          <a class="btn-map official-link hidden" data-t="geumsan-2027-1" href="https://geumsan.go.kr/media/html/sub01/0102.html?mode=V&nes_dta_key=c373430a44baae166cee2ee97f6f65b9">🔗 금산군 공식 보도자료 보기</a>
+          <a class="btn-map official-link hidden" data-t="geumsan-2027-2" href="https://geumsan.go.kr/media/html/sub01/0102.html?mode=V&nes_dta_key=c373430a44baae166cee2ee97f6f65b9">🔗 금산군 공식 보도자료 보기</a>
+          <a class="btn-map official-link hidden" data-t="boeun-kyff-1" href="https://kyff.kr/association_news/11">🔗 KYFF 공식 모집 공지 보기</a>
+          <a class="btn-map official-link hidden" data-t="boeun-kyff-2" href="https://kyff.kr/association_news/11">🔗 KYFF 공식 모집 공지 보기</a>
+          <a class="btn-map official-link hidden" data-t="boeun-nyses" href="https://www.nyses.or.kr/notice/85">🔗 한국유소년축구교육원 공지 보기</a>
+          <a class="btn-map official-link hidden" data-t="boeun-2027-feb" href="https://timo-play.com/detail/football-918">🔗 티모(TMO) 공식 대진·요강</a>
+          <a class="btn-map official-link hidden" data-t="mokpo-elem" href="https://fieldmanager.kr/tournaments/">🔗 목포 일정 현황 확인</a>
+          <a class="btn-map official-link hidden" data-t="mokpo-u15" href="https://fieldmanager.kr/tournaments/">🔗 목포 일정 현황 확인</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 대진표 · 경기 결과 안내</div>
+        <div style="font-size:13.5px;color:var(--text-sub);line-height:1.55;">
+          세부 대진표와 시간표는 대회 개막 직전 주최 측 공지로 확정됩니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- Topic: Food & Cafe (All static DOM cards with real href) -->
+    <div id="topic-food" class="hidden">
+      <div class="filter-row">
+        <button class="f-btn active" data-f="전체">전체</button>
+        <button class="f-btn" data-f="식당">식당</button>
+        <button class="f-btn" data-f="카페">카페</button>
+      </div>
+
+      <!-- BOEUN FOOD -->
+      <div class="place-card food-item" data-reg="보은" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">김천식당</div><div class="place-rating">★ 4.0 · 한식 (리뷰 724)</div><div class="place-meta">보은읍 삼산로1길 25-4 · 매일 10:00~21:00<br/>📞 043-543-1413</div></div></div>
+        <div class="place-tip-pill">구장 차로 약 7분 · 순대국밥·내장탕 빠른 식사</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EA%B9%80%EC%B2%9C%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0435431413">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍚</div><div class="place-info"><div class="place-name">송화식당</div><div class="place-rating">★ 4.2 · 한식 (리뷰 283)</div><div class="place-meta">보은읍 삼산리 195-1<br/>📞 043-543-2501</div></div></div>
+        <div class="place-tip-pill">보은 읍내 대표 한식당 · 가족 식사 추천</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%86%A1%ED%99%94%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0435432501">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🥢</div><div class="place-info"><div class="place-name">잎새사랑</div><div class="place-rating">★ 4.4 · 한식 (리뷰 90)</div><div class="place-meta">보은읍 풍취1길 71 · 매일 11:00~17:00<br/>📞 043-542-0290</div></div></div>
+        <div class="place-tip-pill">점심 전용 · 저녁 영업 안 함</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%9E%8E%EC%83%88%EC%82%AC%EB%9E%91">네이버 지도 열기</a><a class="btn-tel" href="tel:0435420290">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">슬로우빈 (Slow Bean)</div><div class="place-rating">★ 4.5 · 카페 (리뷰 32)</div><div class="place-meta">보은읍 이평리 64-22 · 매일 09:30~22:00<br/>📞 043-543-1191</div></div></div>
+        <div class="place-tip-pill">오전 9시 반 오픈 · 1경기 후 커피 테이크아웃</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%8A%AC%EB%A1%9C%EC%9A%B0%EB%B9%88">네이버 지도 열기</a><a class="btn-tel" href="tel:0435431191">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="보은" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">🥐</div><div class="place-info"><div class="place-name">카페오슈</div><div class="place-rating">★ 4.5 · 카페 (리뷰 21)</div><div class="place-meta">보은읍 이평리 177-24<br/>📞 043-542-5442</div></div></div>
+        <div class="place-tip-pill">보은 읍내 깔끔한 카페 · 경기 간격 휴식</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EC%B9%B4%ED%8E%98%EC%98%A4%EC%8A%88">네이버 지도 열기</a><a class="btn-tel" href="tel:0435425442">전화</a></div>
+      </div>
+
+      <!-- GEUMSAN FOOD -->
+      <div class="place-card food-item" data-reg="금산" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">원골식당</div><div class="place-rating">★ 3.9 · 한식/어죽 (리뷰 659)</div><div class="place-meta">금산군 제원면 천내리 254-1 · 24시간 영업<br/>📞 041-752-2638</div></div></div>
+        <div class="place-tip-pill">24시간 영업 · 이른 아침 식사 해결에 좋음</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EC%9B%90%EA%B3%A8%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0417522638">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍚</div><div class="place-info"><div class="place-name">마당있는집</div><div class="place-rating">★ 4.8 · 한식 (리뷰 61)</div><div class="place-meta">금산읍 중도리 317-1 · 매일 10:00~20:00</div></div></div>
+        <div class="place-tip-pill">금산 읍내 깔끔한 한식당 · 가족 식사 추천</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EB%A7%88%EB%8B%B9%EC%9E%88%EB%8A%94%EC%A7%91">네이버 지도 열기</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">캐슬1477</div><div class="place-rating">★ 4.2 · 카페 (리뷰 187)</div><div class="place-meta">금산읍 금산로 1477 · 매일 11:00~16:00<br/>📞 041-751-1477</div></div></div>
+        <div class="place-tip-pill">오후 4시 마감 주의 · 점심 후 들르기 좋음</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%EC%BA%90%EC%8A%AC1477">네이버 지도 열기</a><a class="btn-tel" href="tel:0417511477">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="금산" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">🥐</div><div class="place-info"><div class="place-name">티내다</div><div class="place-rating">★ 4.8 · 카페 (리뷰 23)</div><div class="place-meta">금산읍 군청1길 11<br/>📞 041-753-4414</div></div></div>
+        <div class="place-tip-pill">금산 읍내 군청 근처 조용한 카페</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20%ED%8B%B0%EB%82%B4%EB%8B%A4">네이버 지도 열기</a><a class="btn-tel" href="tel:0417534414">전화</a></div>
+      </div>
+
+      <!-- DAEGU FOOD -->
+      <div class="place-card food-item" data-reg="대구" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍜</div><div class="place-info"><div class="place-name">면식당 대구보건대점</div><div class="place-rating">★ 5.0 · 면요리 (리뷰 141)</div><div class="place-meta">대구 북구 태전동 976 · 매일 10:00~21:00<br/>📞 053-262-7040</div></div></div>
+        <div class="place-tip-pill">오전 10시 오픈 · 아이들 좋아할 면 요리 중심</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%A9%B4%EC%8B%9D%EB%8B%B9%20%EB%8C%80%EA%B5%AC%EB%B3%B4%EA%B1%B4%EB%8C%80%EC%A0%90">네이버 지도 열기</a><a class="btn-tel" href="tel:0532627040">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="대구" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🥩</div><div class="place-info"><div class="place-name">모든식육식당</div><div class="place-rating">★ 4.7 · 고기/한식 (리뷰 6)</div><div class="place-meta">대구 북구 학정동로13길 10 · 11~15시 / 17~23시<br/>📞 053-710-4400</div></div></div>
+        <div class="place-tip-pill">브레이크타임(15~17시) 주의 · 대회 후 팀 회식</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%AA%A8%EB%93%A0%EC%8B%9D%EC%9C%A1%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0537104400">전화</a></div>
+      </div>
+
+      <!-- MOKPO FOOD -->
+      <div class="place-card food-item" data-reg="목포" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍲</div><div class="place-info"><div class="place-name">이모식당</div><div class="place-rating">★ 3.9 · 백반/아침 (리뷰 353)</div><div class="place-meta">목포시 영해동1가 1-1 · 매일 07:00~21:00<br/>📞 061-243-5040</div></div></div>
+        <div class="place-tip-pill">오전 7시 오픈 · 원정 아침 식사 해결 가능</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EC%9D%B4%EB%AA%A8%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0612435040">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="식당">
+        <div class="place-row-top"><div class="place-thumb">🍚</div><div class="place-info"><div class="place-name">만선식당</div><div class="place-rating">★ 4.4 · 한식 (리뷰 547)</div><div class="place-meta">목포시 서산로 2 · 매일 10:30~20:30<br/>📞 061-244-3621</div></div></div>
+        <div class="place-tip-pill">브레이크타임 없이 10시 반부터 식사 가능</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EB%A7%8C%EC%84%A0%EC%8B%9D%EB%8B%B9">네이버 지도 열기</a><a class="btn-tel" href="tel:0612443621">전화</a></div>
+      </div>
+      <div class="place-card food-item" data-reg="목포" data-kind="카페">
+        <div class="place-row-top"><div class="place-thumb">☕</div><div class="place-info"><div class="place-name">대반동201</div><div class="place-rating">★ 4.2 · 오션뷰 카페 (리뷰 549)</div><div class="place-meta">목포시 죽교동 465-142 · 매일 10:00~22:00</div></div></div>
+        <div class="place-tip-pill">넓은 오션뷰 카페 · 경기 후 가족 휴식 추천</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EB%8C%80%EB%B0%98%EB%8F%99201">네이버 지도 열기</a></div>
+      </div>
+    </div>
+
+    <!-- Topic: Stay (All static DOM cards with real href) -->
+    <div id="topic-stay" class="hidden">
+      <div class="place-card stay-item" data-reg="보은">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">백송리조트호텔</div><div class="place-rating">★ 4.1 · 리조트/호텔 (리뷰 15)</div><div class="place-meta">📍 보은읍 어암리 306-1<br/>📞 043-544-4496</div></div></div>
+        <div class="place-tip-pill">스포츠파크 바로 인접 · 팀 단체 숙박 문의 다수</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EB%B0%B1%EC%86%A1%EB%A6%AC%EC%A1%B0%ED%8A%B8%ED%98%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:0435444496">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="보은">
+        <div class="place-row-top"><div class="place-thumb">🏡</div><div class="place-info"><div class="place-name">노을지는풍경</div><div class="place-rating">★ 4.0 · 숙박 (리뷰 9)</div><div class="place-meta">📍 보은읍 이평리 103-4</div></div></div>
+        <div class="place-tip-pill">읍내 먹거리·카페 인접 · 가족 단위 숙박</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%B3%B4%EC%9D%80%20%EB%85%B8%EC%9D%84%EC%A7%80%EB%8A%94%ED%92%8D%EA%B2%BD">네이버 지도 열기</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="금산">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">The숲 무인호텔</div><div class="place-rating">★ 4.0 · 숙박 (리뷰 8)</div><div class="place-meta">📍 금산군 대둔산로 75-20<br/>📞 050-35051-6700</div></div></div>
+        <div class="place-tip-pill">차량 이동 편리 · 깔끔한 신축형 숙소</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EA%B8%88%EC%82%B0%20The%EC%88%B2%20%EB%AC%B4%EC%9D%B8%ED%98%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:050350516700">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="금산">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">대둔산호텔</div><div class="place-rating">★ 4.6 · 호텔 (리뷰 522)</div><div class="place-meta">📍 완주군 운주면 산북리 611-70 (금산 인접)<br/>📞 063-263-1260</div></div></div>
+        <div class="place-tip-pill">금산 남부권 인접 대형 호텔 · 가족·팀 단위 쾌적</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EB%91%94%EC%82%B0%ED%98%B8%ED%85%94">네이버 지도 열기</a><a class="btn-tel" href="tel:0632631260">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="대구">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">대구 북구·칠곡역 주변 숙소</div><div class="place-rating">당일 원정 권장</div><div class="place-meta">📍 대구 북구 칠곡지구 일대</div></div></div>
+        <div class="place-tip-pill">타 지역 원정 시 칠곡역 주변이 식당·주차 편리</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EA%B3%A1%EC%97%AD%20%ED%98%B8%ED%85%94">네이버 지도 열기</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="목포">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">목포 호텔 드메르</div><div class="place-rating">★ 4.3 · 호텔 (리뷰 99)</div><div class="place-meta">📍 목포시 부흥동 통일대로 10<br/>📞 061-287-2200</div></div></div>
+        <div class="place-tip-pill">하당권 위치 · 식당가 접근성 좋음</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%ED%98%B8%ED%85%94%20%EB%93%9C%EB%A9%94%EB%A5%B4">네이버 지도 열기</a><a class="btn-tel" href="tel:0612872200">전화</a></div>
+      </div>
+      <div class="place-card stay-item" data-reg="목포">
+        <div class="place-row-top"><div class="place-thumb">🏨</div><div class="place-info"><div class="place-name">브라운도트호텔 목포갓바위점</div><div class="place-rating">★ 4.2 · 호텔 (리뷰 45)</div><div class="place-meta">📍 목포시 미항로 14</div></div></div>
+        <div class="place-tip-pill">갓바위·하당 인접 · 깔끔한 가족 숙박</div>
+        <div class="place-actions"><a class="btn-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EB%B8%8C%EB%9D%BC%EC%9A%B4%EB%8F%84%ED%8A%B8%ED%98%B8%ED%85%94%20%EA%B0%93%EB%B0%94%EC%9C%84">네이버 지도 열기</a></div>
+      </div>
+    </div>
+
+    <!-- Topic: Pack (All static DOM items with real Coupang href!) -->
+    <div id="topic-pack" class="hidden">
+      <div class="card">
+        <div class="card-title">🎒 원정 체크리스트</div>
+        <div class="check-item" data-pack="gloves">
+          <button class="check-toggle" type="button"><span class="check-box"></span><span class="check-label">제코 GRS 볼트 주니어 축구 방한장갑 (8,400원)</span></button>
+          <a class="coupang-tag" href="https://link.coupang.com/a/jx5ZVY1JBs">최저가 보기</a>
+        </div>
+        <div class="check-item" data-pack="neck">
+          <button class="check-toggle" type="button"><span class="check-box"></span><span class="check-label">나인에프엑스 어린이 바라클라바 후드넥워머 (13,900원)</span></button>
+          <a class="coupang-tag" href="https://link.coupang.com/a/jx6rJqVYdw">최저가 보기</a>
+        </div>
+        <div class="check-item" data-pack="hotpack">
+          <button class="check-toggle" type="button"><span class="check-box"></span><span class="check-label">하루온 붙이는 핫팩 50g 20개 (7,980원)</span></button>
+          <a class="coupang-tag" href="https://link.coupang.com/a/jx6xQKJYBg">최저가 보기</a>
+        </div>
+        <div class="check-item" data-pack="inner">
+          <button class="check-toggle" type="button"><span class="check-box"></span><span class="check-label">기모 이너웨어 상·하의 여벌 2세트</span></button>
+        </div>
+        <div class="check-item" data-pack="chair">
+          <button class="check-toggle" type="button"><span class="check-box"></span><span class="check-label">학부모 관전용 경량 접이식 의자 & 무릎담요</span></button>
+        </div>
+        <div class="check-item" data-pack="snack">
+          <button class="check-toggle" type="button"><span class="check-box"></span><span class="check-label">경기 전후 에너지 간식 · 따뜻한 보온병 물</span></button>
+        </div>
+        <div class="disclosure">※ 상품 링크를 통한 구매 시 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</div>
+      </div>
+    </div>
+
+    <!-- Topic: Tip -->
+    <div id="topic-tip" class="hidden">
+      <div class="card">
+        <div class="card-title">💡 구장·주차·현장 팁</div>
+        <div id="tipBody" style="font-size:14.5px;line-height:1.6;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const TOURNAMENTS = [
+  { id: "daegu-fieldcup", regionKey: "대구", shortDate: "2026.12.19 (토)", sortKey: "2026-12-19", name: "THE FIELD CUP 유소년 축구 페스티벌", ages: ["U8","U9","U10","U11","U12"], host: "THE FIELD CUP 운영위 (티모 접수)", rule: "유소년부 페스티벌 · 선착순 접수 중", pitch: "대구 팔공K스타디움", status: "접수 중", tip: "당일치기 페스티벌이라 점심·카페 동선을 미리 정해 두면 경기 사이 대기 시간이 편해요." },
+  { id: "geumsan-2027-1", regionKey: "금산", shortDate: "2027.01.08 (금) ~ 01.13 (수)", sortKey: "2027-01-08", name: "2027 금산 동계 1차 스토브리그", ages: ["U9","U10","U11","U12"], host: "금산군체육회 · 금산군축구협회", rule: "유소년 동계 스토브리그 · 개최 확정", pitch: "금산남부체육센터 / 종합운동장 일대", status: "개최 확정", tip: "3~6일 머무는 팀이 많아 아침 일찍 여는 식당(24시간 원골식당 등)과 숙소 내 세탁·온수 여부를 미리 확인하세요." },
+  { id: "boeun-kyff-1", regionKey: "보은", shortDate: "2027.01.11 (월) ~ 01.15 (금)", sortKey: "2027-01-11", name: "2027 KYFF 보은 동계 스토브리그 1차", ages: ["U9","U10","U11","U12"], host: "한국유소년축구연합회 (KYFF)", rule: "2027년 기준 U9·U10·U11·U12 참가 (문의 010-8566-8106)", pitch: "충북 보은 스포츠파크 인조 A·B구장", status: "접수 중", tip: "보은 스포츠파크는 겨울철 바람이 강합니다. 넥워머·방한장갑·핫팩 여벌을 꼭 챙기시고, 주차는 9시 전 도착을 추천해요." },
+  { id: "geumsan-2027-2", regionKey: "금산", shortDate: "2027.01.15 (금) ~ 01.20 (수)", sortKey: "2027-01-15", name: "2027 금산 동계 2차 스토브리그", ages: ["U9","U10","U11","U12"], host: "금산군체육회 · 금산군축구협회", rule: "유소년 동계 스토브리그 · 개최 확정", pitch: "금산남부체육센터 / 종합운동장 일대", status: "개최 확정", tip: "1차에 이어 바로 열리는 2차 리그입니다. 금산 읍내 식당·숙소 혼잡도를 고려해 미리 예약하세요." },
+  { id: "boeun-kyff-2", regionKey: "보은", shortDate: "2027.01.18 (월) ~ 01.22 (금)", sortKey: "2027-01-18", name: "2027 KYFF 보은 동계 스토브리그 2차", ages: ["U9","U10","U11","U12"], host: "한국유소년축구연합회 (KYFF)", rule: "2027년 기준 U9·U10·U11·U12 참가 (문의 010-8566-8106)", pitch: "충북 보은 스포츠파크 인조 A·B구장", status: "접수 중", tip: "보은 스포츠파크 바로 옆 백송리조트호텔은 조기 마감될 수 있어 읍내 숙소도 함께 확인하세요." },
+  { id: "boeun-nyses", regionKey: "보은", shortDate: "2027.01.29~02.01 / 02.12~15", sortKey: "2027-01-29", name: "2027 보은 동계스토브리그 (1·2차)", ages: ["U8","U9","U10","U11","U12"], host: "한국유소년축구교육원 · 대한생활체육교육협회", rule: "1·2종 구분 없음 · 팀당 참가비 10만 원 (제휴숙식 없음)", pitch: "충북 보은군 일원 구장", status: "접수 중", tip: "제휴 숙식이 별도로 없는 대회라 보은 읍내 식당·숙소를 부모님/팀이 직접 잡으셔야 합니다." },
+  { id: "boeun-2027-feb", regionKey: "보은", shortDate: "2027.02.27 (토) ~ 02.28 (일)", sortKey: "2027-02-27", name: "2027 보은 동계 전국 유소년 축구 대회", ages: ["U8","U9","U10","U11","U12"], host: "(사)대한생활체육축구협회", rule: "2종 가능 (KFA 1종 불가) · 팀당 25만 원 · 2/15 접수 마감", pitch: "보은스포츠파크 (보은읍 군청길 71)", status: "티모 접수 중", tip: "주말 이틀 전국대회라 토요일 오전 읍내 식당·주차장이 붐빌 수 있습니다." },
+  { id: "mokpo-elem", regionKey: "목포", shortDate: "2027.01 초순 (예년 기준)", sortKey: "2027-01-05", name: "2027 목포 초등 꿈나무 스토브리그", ages: ["U10","U11","U12"], host: "목포국제축구센터", rule: "예년 1월 초 개최 · 2027 공식 공지 확인 필요", pitch: "목포국제축구센터 (목포시 대양로 일대)", status: "예년 일정", tip: "목포는 바닷바람이 있고 식당이 시내(하당/구도심)에 모여 있어 차로 10~15분 이동을 잡으시면 좋습니다." },
+  { id: "mokpo-u15", regionKey: "목포", shortDate: "2027.01 중~하순 (예년 기준)", sortKey: "2027-01-17", name: "목포국제축구센터 U-15 스토브리그", ages: ["U15"], host: "목포국제축구센터", rule: "중등부(U15) · 예년 1월 중하순 개최", pitch: "목포국제축구센터 주·보조구장", status: "예년 일정", tip: "중등부 장기 합숙 일정이 많아 하당권 호텔·세탁 편의시설을 미리 확인하세요." }
+];
+
+const TOPIC_TITLES = {
+  matches: "🏆 대회 요강과 대진표는 어디서 보나요?",
+  stay: "🏨 대회장 근처 숙박시설은 어디가 좋을까?",
+  food: "🍚 주변 식당·카페는 어디 있을까?",
+  pack: "🎒 원정 준비물은 뭐가 필요할까?",
+  tip: "💡 이 구장 현장 팁이 궁금해요"
+};
+
+const state = { step: 1, regionQuery: "", age: "U10", selectedId: null, topic: "matches", foodFilter: "전체" };
+
+function showStep(n) {
+  state.step = n;
+  ["step1","step2","step3","step4","step5"].forEach((id, i) => {
+    document.getElementById(id).classList.toggle("hidden", i + 1 !== n);
+  });
+  const backBtn = document.getElementById("backBtn");
+  const labels = { 2: "← 지역 다시 입력", 3: "← 연령 다시 고르기", 4: "← 대회 다시 고르기", 5: "← 다른 질문 보기" };
+  if (n > 1) {
+    backBtn.classList.remove("hidden");
+    backBtn.textContent = labels[n];
+  } else {
+    backBtn.classList.add("hidden");
+  }
+  document.querySelectorAll("#stepDots .dot").forEach((d, i) => d.classList.toggle("active", i + 1 === n));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("backBtn").addEventListener("click", () => showStep(state.step - 1));
+
+const regionInput = document.getElementById("regionInput");
+const nextBtn = document.getElementById("nextBtn");
+regionInput.addEventListener("input", e => {
+  state.regionQuery = e.target.value;
+  nextBtn.disabled = !state.regionQuery.trim();
+});
+regionInput.addEventListener("keydown", e => {
+  if (e.key === "Enter" && state.regionQuery.trim()) openStep2();
+});
+nextBtn.addEventListener("click", () => { if (state.regionQuery.trim()) openStep2(); });
+document.querySelectorAll(".region-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.regionQuery = btn.dataset.r;
+    regionInput.value = state.regionQuery;
+    nextBtn.disabled = false;
+    openStep2();
+  });
+});
+
+function openStep2() {
+  document.getElementById("step2Badge").textContent = "STEP 2 · " + state.regionQuery;
+  showStep(2);
+}
+
+document.querySelectorAll(".age-card").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.age = btn.dataset.age;
+    openStep3();
+  });
+});
+
+function openStep3() {
+  const q = state.regionQuery.trim().toLowerCase();
+  const list = TOURNAMENTS.filter(t => (t.regionKey.toLowerCase().includes(q) || t.name.toLowerCase().includes(q)) && t.ages.includes(state.age))
+    .sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  document.getElementById("step3Title").textContent = `'${state.regionQuery}' · ${state.age} 대회 일정`;
+  const listEl = document.getElementById("scheduleList");
+  const emptyEl = document.getElementById("emptySchedule");
+  if (list.length) {
+    emptyEl.classList.add("hidden");
+    listEl.innerHTML = list.map(t => `
+      <button class="schedule-card" data-id="${t.id}">
+        <div>
+          <div class="s-date">📅 ${t.shortDate} · ${state.age} · ${t.status}</div>
+          <div class="s-name">${t.name}</div>
+          <div class="s-meta">🏟️ ${t.pitch}</div>
+        </div>
+        <span class="s-arrow">›</span>
+      </button>
+    `).join("");
+    listEl.querySelectorAll(".schedule-card").forEach(c => {
+      c.addEventListener("click", () => { state.selectedId = c.dataset.id; openStep4(); });
+    });
+  } else {
+    listEl.innerHTML = "";
+    document.getElementById("emptyMsg").textContent = `'${state.regionQuery}'에 등록된 ${state.age} 대회가 없어요`;
+    emptyEl.classList.remove("hidden");
+  }
+  showStep(3);
+}
+
+function openStep4() {
+  const t = TOURNAMENTS.find(x => x.id === state.selectedId) || TOURNAMENTS[0];
+  document.getElementById("step4Badge").textContent = `${state.age} 맞춤 정보`;
+  document.getElementById("step4Title").textContent = t.name;
+  document.getElementById("step4Sub").textContent = `📍 ${t.pitch} · ${t.shortDate}`;
+  showStep(4);
+}
+
+document.querySelectorAll(".q-row").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.topic = btn.dataset.topic;
+    state.foodFilter = "전체";
+    openStep5();
+  });
+});
+
+function openStep5() {
+  const t = TOURNAMENTS.find(x => x.id === state.selectedId) || TOURNAMENTS[0];
+  document.getElementById("step5Title").textContent = TOPIC_TITLES[state.topic];
+  document.getElementById("step5Sub").textContent = `${t.name} · ${state.age}`;
+
+  ["matches","stay","food","pack","tip"].forEach(k => {
+    document.getElementById("topic-" + k).classList.toggle("hidden", k !== state.topic);
+  });
+
+  if (state.topic === "matches") {
+    document.getElementById("mDate").textContent = t.shortDate;
+    document.getElementById("mPitch").textContent = t.pitch;
+    document.getElementById("mHost").textContent = t.host;
+    document.getElementById("mRule").textContent = t.rule;
+    document.getElementById("mStatus").textContent = t.status;
+    document.querySelectorAll(".official-link").forEach(a => a.classList.toggle("hidden", a.dataset.t !== t.id));
+  } else if (state.topic === "food") {
+    filterFood(t.regionKey);
+  } else if (state.topic === "stay") {
+    document.querySelectorAll(".stay-item").forEach(el => el.classList.toggle("hidden", el.dataset.reg !== t.regionKey));
+  } else if (state.topic === "pack") {
+    syncPack();
+  } else if (state.topic === "tip") {
+    document.getElementById("tipBody").textContent = t.tip;
+  }
+  showStep(5);
+}
+
+function filterFood(regKey) {
+  document.querySelectorAll("#topic-food .f-btn").forEach(b => b.classList.toggle("active", b.dataset.f === state.foodFilter));
+  document.querySelectorAll(".food-item").forEach(el => {
+    const matchReg = el.dataset.reg === regKey;
+    const matchKind = state.foodFilter === "전체" || el.dataset.kind === state.foodFilter;
+    el.classList.toggle("hidden", !(matchReg && matchKind));
+  });
+}
+
+document.querySelectorAll("#topic-food .f-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = TOURNAMENTS.find(x => x.id === state.selectedId) || TOURNAMENTS[0];
+    state.foodFilter = btn.dataset.f;
+    filterFood(t.regionKey);
+  });
+});
+
+function syncPack() {
+  document.querySelectorAll(".check-item").forEach(row => {
+    const done = localStorage.getItem("pack_" + row.dataset.pack) === "1";
+    row.classList.toggle("done", done);
+    row.querySelector(".check-box").textContent = done ? "✓" : "";
+  });
+}
+
+document.querySelectorAll(".check-item .check-toggle").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const row = btn.closest(".check-item");
+    const key = "pack_" + row.dataset.pack;
+    localStorage.setItem(key, localStorage.getItem(key) === "1" ? "0" : "1");
+    syncPack();
+  });
+});
+</script>
+</body>
+</html>
