@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>유소년 축구 원정 가이드</title>
+<title>유소년 스포츠 원정 가이드</title>
 <style>
   :root {
     --bg: #f7faf8;
@@ -244,6 +244,230 @@
     border-radius: 12px; background: var(--surface); border: 1.5px dashed var(--turf);
     color: var(--turf-text); font-weight: 700; font-size: 13.5px; text-decoration: none; text-align: center;
   }
+
+  /* ===== 📺 실시간 중계 · 다시보기 시안 ===== */
+  .q-text { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+  .q-sub { font-size: 11.5px; font-weight: 600; color: var(--text-sub); line-height: 1.3; }
+
+  .sim-badge {
+    display: flex; align-items: flex-start; gap: 6px;
+    font-size: 11px; font-weight: 700; line-height: 1.45;
+    color: var(--amber); background: rgba(224, 123, 0, 0.09);
+    border: 1px dashed rgba(224, 123, 0, 0.38);
+    padding: 7px 10px; border-radius: 9px; margin: 0 0 11px;
+  }
+
+  .live-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    background: var(--surface-sub); border-radius: 13px; padding: 4px; margin-bottom: 12px;
+  }
+  .live-tab {
+    border: none; background: transparent; color: var(--text-sub); font-family: inherit;
+    font-size: 12.5px; font-weight: 800; min-height: 48px; border-radius: 10px;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 3px; line-height: 1.15; padding: 6px 2px;
+  }
+  .live-tab .lt-em { font-size: 15px; }
+  .live-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(17, 40, 25, 0.10); }
+  .live-tab:active { transform: scale(0.97); }
+
+  .cast-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(229, 52, 44, 0.10); border: 1px solid rgba(229, 52, 44, 0.35);
+    color: #d22b24; border-radius: 11px; padding: 9px 12px; margin-bottom: 10px;
+    font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .cast-banner button {
+    border: none; background: #e5342c; color: #fff; font-family: inherit;
+    font-size: 11.5px; font-weight: 800; padding: 8px 11px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+  }
+
+  .player {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 13px; overflow: hidden;
+    background: #0e1712; border: 1px solid #24332a;
+  }
+  .player-pitch {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, #17432c 0 7%, #133a26 7% 14%);
+  }
+  .player-pitch::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: rgba(255, 255, 255, 0.22); }
+  .player-pitch::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 26%; aspect-ratio: 1;
+    border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 50%; transform: translate(-50%, -50%);
+  }
+  .player-top {
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 5px; background: #e5342c; color: #fff;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; padding: 4px 8px; border-radius: 6px;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: livePulse 1.4s infinite; }
+  @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+  .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d40; animation: livePulse 1.2s infinite; flex-shrink: 0; }
+  .viewer-chip {
+    display: inline-flex; align-items: center; gap: 4px; background: rgba(0, 0, 0, 0.45); color: #eaf3ed;
+    font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 6px; font-variant-numeric: tabular-nums;
+  }
+  .rec-chip {
+    display: inline-flex; align-items: center; gap: 5px; background: rgba(0, 0, 0, 0.55); color: #fff;
+    font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px; font-variant-numeric: tabular-nums;
+  }
+  .player-bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 10px 9px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.80), rgba(0, 0, 0, 0)); color: #fff;
+  }
+  .live-score { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 800; }
+  .live-score b { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 19px; letter-spacing: 0.03em; }
+  .live-state {
+    display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 5px;
+    font-size: 10.5px; font-weight: 600; color: rgba(255, 255, 255, 0.82);
+  }
+  .state-pill { background: rgba(255, 255, 255, 0.16); padding: 2px 7px; border-radius: 5px; font-weight: 800; }
+
+  .player-bar { display: flex; gap: 7px; margin-top: 9px; align-items: stretch; }
+  .sel-wrap { position: relative; flex: 1; min-width: 0; display: block; }
+  .sel-wrap::after {
+    content: "▾"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+    font-size: 10px; color: var(--text-sub); pointer-events: none;
+  }
+  .q-select {
+    width: 100%; appearance: none; -webkit-appearance: none;
+    border: 1px solid var(--border); background: var(--surface-sub); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 800; padding: 10px 26px 10px 11px;
+    border-radius: 10px; min-height: 40px; outline: none;
+  }
+  .q-select:focus { border-color: var(--turf); }
+  .bar-btn {
+    flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-sub); color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 9px 12px; border-radius: 10px;
+    min-height: 40px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .bar-btn:active { transform: scale(0.97); }
+
+  .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--text-sub); margin: 12px 0 5px; }
+  .field-input {
+    width: 100%; padding: 12px 13px; font-size: 16px; font-weight: 700; font-family: inherit;
+    border: 1.5px solid var(--border); border-radius: 11px; background: var(--surface-sub);
+    color: var(--text); outline: none;
+  }
+  .field-input:focus { border-color: var(--turf); background: var(--surface); }
+  .field-hint { font-size: 11.5px; color: var(--text-sub); margin-top: 7px; line-height: 1.45; }
+  .field-error { font-size: 11.5px; color: #c43a2f; font-weight: 800; margin-top: 6px; }
+  @media (prefers-color-scheme: dark) { .field-error { color: #ff8a7e; } }
+  .pin-input { letter-spacing: 0.35em; font-variant-numeric: tabular-nums; }
+
+  .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
+  .seg-btn {
+    border: 1.5px solid var(--border); background: var(--surface-sub); color: var(--text-sub);
+    font-family: inherit; font-size: 13px; font-weight: 800; padding: 11px 6px; border-radius: 11px;
+    min-height: 44px; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--turf-soft); border-color: var(--turf); color: var(--turf-text); }
+  .seg-btn:active { transform: scale(0.98); }
+
+  .lock-row { display: flex; gap: 7px; margin-top: 10px; }
+  .lock-btn {
+    flex: 0 0 auto; border: none; background: var(--turf); color: #fff; font-family: inherit;
+    font-size: 13.5px; font-weight: 800; padding: 0 18px; border-radius: 11px; min-height: 46px; cursor: pointer;
+  }
+  .lock-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.5; }
+  .lock-done {
+    display: flex; align-items: center; gap: 7px; margin-top: 11px; padding: 11px 12px;
+    border-radius: 10px; background: var(--turf-soft); color: var(--turf-text);
+    font-size: 12.5px; font-weight: 800; line-height: 1.35;
+  }
+
+  .cast-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cam-placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 7px; text-align: center; padding: 14px;
+    color: rgba(233, 243, 237, 0.8); font-size: 11.5px; font-weight: 600; line-height: 1.45;
+  }
+  .cam-placeholder .cam-big { font-size: 26px; opacity: 0.85; }
+  .cast-status {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 13px; margin-bottom: 10px; box-shadow: var(--shadow);
+  }
+  .cast-live-label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; color: #d22b24; }
+  @media (prefers-color-scheme: dark) { .cast-live-label { color: #ff8a7e; } }
+
+  .danger-btn {
+    width: 100%; padding: 15px; border-radius: 13px; border: 1.5px solid #e5342c;
+    background: rgba(229, 52, 44, 0.08); color: #d22b24; font-family: inherit;
+    font-size: 16px; font-weight: 800; cursor: pointer; min-height: 52px;
+  }
+  @media (prefers-color-scheme: dark) { .danger-btn { color: #ff8a7e; } }
+  .danger-btn:active { transform: scale(0.99); }
+
+  .replay-item {
+    width: 100%; display: flex; align-items: center; gap: 11px; text-align: left; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px;
+    margin-bottom: 9px; box-shadow: var(--shadow); font-family: inherit; cursor: pointer;
+  }
+  .replay-item:active { transform: scale(0.99); }
+  .replay-thumb {
+    width: 74px; height: 46px; border-radius: 8px; flex-shrink: 0; display: flex;
+    align-items: center; justify-content: center; color: #fff; font-size: 16px;
+    background: repeating-linear-gradient(90deg, #17432c 0 12%, #133a26 12% 24%);
+  }
+  .replay-info { flex: 1; min-width: 0; }
+  .replay-name { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+  .replay-meta { font-size: 11.5px; color: var(--text-sub); margin-top: 4px; }
+  .replay-new {
+    display: inline-block; font-size: 9.5px; font-weight: 800; color: #fff; background: var(--turf);
+    border-radius: 5px; padding: 2px 5px; margin-left: 5px; vertical-align: 1px;
+  }
+  .rv-controls { display: flex; align-items: center; gap: 9px; margin-top: 9px; }
+  .play-btn {
+    width: 44px; height: 44px; flex: 0 0 auto; border-radius: 50%; border: none;
+    background: var(--turf); color: #fff; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .rv-track { flex: 1; min-width: 0; height: 5px; border-radius: 999px; background: var(--surface-sub); overflow: hidden; }
+  .rv-fill { height: 100%; width: 0%; background: var(--turf); transition: width 0.35s linear; }
+  .rv-time { font-size: 11px; font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .rv-bigplay {
+    width: 54px; height: 54px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.9);
+    color: #0e1712; font-size: 17px; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; padding-left: 2px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  }
+  .rv-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px); background: rgba(17, 24, 19, 0.94); color: #fff;
+    font-size: 12.5px; font-weight: 700; padding: 11px 15px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+    z-index: 50; max-width: 88vw; text-align: center; line-height: 1.35;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== 종목 선택 ===== */
+  .sport-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 4px; }
+  .sport-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 15px;
+    padding: 14px 13px; text-align: left; cursor: pointer; box-shadow: var(--shadow);
+    color: var(--text); font-family: inherit; min-height: 92px;
+  }
+  .sport-card:active { transform: scale(0.985); }
+  .sport-card.is-open { border-color: var(--turf); }
+  .sport-em { font-size: 23px; line-height: 1; }
+  .sport-name { font-size: 15.5px; font-weight: 800; }
+  .sport-tag {
+    font-size: 10.5px; font-weight: 800; color: var(--text-sub);
+    background: var(--surface-sub); border-radius: 6px; padding: 3px 7px;
+  }
+  .sport-card.is-open .sport-tag { background: var(--turf-soft); color: var(--turf-text); }
+  .sport-lead { font-size: 13.5px; color: var(--text-sub); line-height: 1.55; margin: -6px 0 15px; }
+  .sport-foot {
+    font-size: 12.5px; color: var(--text-sub); line-height: 1.5;
+    padding: 12px 14px; border-radius: 12px; background: var(--surface-sub);
+  }
+  .soon-em { font-size: 54px; line-height: 1; margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -262,10 +486,28 @@
 </div>
 
 <main class="wrap">
-  <!-- STEP 1 -->
-  <section id="step1" class="wizard-screen">
+  <!-- STEP 0 · 종목 선택 -->
+  <section id="step0" class="wizard-screen">
     <div>
-      <span class="pill-badge">⚽ 원정 매치데이 가이드</span>
+      <span class="pill-badge">🏟️ 유소년 스포츠 원정 가이드</span>
+      <h1 class="step-title">어떤 종목의 원정을<br/>준비하시나요?</h1>
+      <p class="sport-lead">종목을 고르면 대회 일정·구장·숙소·식당을 한 번에 정리해 드려요.</p>
+      <div class="sport-grid">
+        <button class="sport-card is-open" type="button" data-sport="soccer"><span class="sport-em">⚽</span><span class="sport-name">축구</span><span class="sport-tag">오픈 완료</span></button>
+        <button class="sport-card" type="button" data-sport="baseball"><span class="sport-em">⚾</span><span class="sport-name">야구</span><span class="sport-tag">준비 중</span></button>
+        <button class="sport-card" type="button" data-sport="basketball"><span class="sport-em">🏀</span><span class="sport-name">농구</span><span class="sport-tag">준비 중</span></button>
+        <button class="sport-card" type="button" data-sport="swimming"><span class="sport-em">🏊</span><span class="sport-name">수영</span><span class="sport-tag">준비 중</span></button>
+        <button class="sport-card" type="button" data-sport="tennis"><span class="sport-em">🎾</span><span class="sport-name">테니스</span><span class="sport-tag">준비 중</span></button>
+        <button class="sport-card" type="button" data-sport="badminton"><span class="sport-em">🏸</span><span class="sport-name">배드민턴</span><span class="sport-tag">준비 중</span></button>
+      </div>
+    </div>
+    <div class="sport-foot">지금은 ⚽ 축구만 열려 있어요 · 대회 10개와 구장 주변 66곳 식당·카페·숙소를 바로 볼 수 있습니다.</div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section id="step1" class="wizard-screen hidden">
+    <div>
+      <span class="pill-badge">⚽ 축구 · 원정 매치데이 가이드</span>
       <h1 class="step-title">대회 지역이 어딘가요?</h1>
       <div class="search-wrap">
         <svg class="search-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -340,6 +582,7 @@
     <button class="q-row" data-topic="food"><span class="q-left"><span>🍚</span><span>주변 식당·카페는 어디 있을까?</span></span><span class="q-arrow">›</span></button>
     <button class="q-row" data-topic="pack"><span class="q-left"><span>🎒</span><span>원정 준비물은 뭐가 필요할까?</span></span><span class="q-arrow">›</span></button>
     <button class="q-row" data-topic="tip"><span class="q-left"><span>💡</span><span>이 구장 현장 팁이 궁금해요</span></span><span class="q-arrow">›</span></button>
+    <button class="q-row" data-topic="live"><span class="q-left"><span>📺</span><span class="q-text"><span>실시간 중계 · 다시보기</span><span class="q-sub">현장 부모님 라이브 시청 · 지난 경기 다시보기</span></span></span><span class="q-arrow">›</span></button>
   </section>
 
   <!-- STEP 5 -->
@@ -797,6 +1040,157 @@
         <div id="tipBody" style="font-size:14.5px;line-height:1.6;"></div>
       </div>
     </div>
+
+    <!-- Topic: Live & Replay (시안) -->
+    <div id="topic-live" class="hidden">
+      <div class="sim-badge">🛠️ 시안 모드 · 실제 송출과 자동 저장은 Cloudflare Stream 연동 후 작동합니다.</div>
+
+      <div class="cast-banner hidden" id="castBanner">
+        <span style="display:flex;align-items:center;gap:6px;"><span class="rec-dot"></span>송출 중 <b id="castBannerTime">00:00</b></span>
+        <button type="button" id="castBannerBtn">방송 화면으로</button>
+      </div>
+
+      <div class="live-tabs" role="tablist">
+        <button class="live-tab active" type="button" data-ltab="watch" role="tab"><span class="lt-em">🔴</span><span>LIVE 시청</span></button>
+        <button class="live-tab" type="button" data-ltab="cast" role="tab"><span class="lt-em">🎥</span><span>방송 시작</span></button>
+        <button class="live-tab" type="button" data-ltab="replay" role="tab"><span class="lt-em">🎬</span><span>다시보기</span></button>
+      </div>
+
+      <!-- LIVE 시청 -->
+      <div id="livePane-watch">
+        <div class="card" style="padding:11px;">
+          <div class="player">
+            <div class="player-pitch"></div>
+            <div class="player-top">
+              <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+              <span class="viewer-chip">👀 <span id="watchViewers">12</span>명 시청</span>
+            </div>
+            <div class="player-bottom">
+              <div class="live-score"><span id="liveHome">경산 U10</span><b>2 : 1</b><span id="liveAway">상대 U10</span></div>
+              <div class="live-state"><span class="state-pill" id="livePeriod">후반 12분</span><span id="liveVenue">대구 팔공K스타디움</span></div>
+            </div>
+          </div>
+          <div class="player-bar">
+            <span class="sel-wrap">
+              <select class="q-select" id="qualitySel" aria-label="화질 선택">
+                <option value="자동">화질 · 자동</option>
+                <option value="1080p">화질 · 1080p</option>
+                <option value="720p" selected>화질 · 720p</option>
+                <option value="480p">화질 · 480p</option>
+              </select>
+            </span>
+            <button class="bar-btn" type="button" id="shareBtn">🔗 공유</button>
+            <button class="bar-btn" type="button" id="fsBtn">⛶ 크게</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔒 팀 전용 방송이면</div>
+          <div class="lock-desc">방송을 <b style="color:var(--text);">팀 비밀번호</b>로 열면 우리 팀 학부모에게만 번호를 알려 줄 수 있어요. 아래에서 입력 방식을 미리 체험해 보세요.</div>
+          <div id="lockForm">
+            <div class="lock-row">
+              <input id="lockInput" class="field-input pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="4자리 비밀번호" autocomplete="off" />
+              <button class="lock-btn" type="button" id="lockBtn">확인</button>
+            </div>
+            <div class="field-hint">시안 체험용 비밀번호 · <b style="color:var(--text);">1234</b></div>
+            <div class="field-error hidden" id="lockErr">비밀번호가 맞지 않아요. 다시 입력해 주세요.</div>
+          </div>
+          <div class="lock-done hidden" id="lockDone"><span>✅</span><span>팀 비밀번호 확인 완료 · 이 휴대폰에서는 다시 묻지 않아요</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">💾 방송은 자동으로 저장돼요</div>
+          <div style="font-size:13px;color:var(--text-sub);line-height:1.6;">방송을 끄면 녹화본이 바로 만들어져 <b style="color:var(--text);">🎬 다시보기</b>에 올라갑니다. 따로 저장 버튼을 누를 필요가 없어요.</div>
+        </div>
+      </div>
+
+      <!-- 현장 방송 시작 -->
+      <div id="livePane-cast" class="hidden">
+        <div class="card">
+          <div class="card-title">🎥 방송 정보</div>
+          <label class="field-label" for="castTeam">팀명</label>
+          <input id="castTeam" class="field-input" type="text" value="경산 U10" autocomplete="off" />
+          <label class="field-label" for="castVenue">구장</label>
+          <input id="castVenue" class="field-input" type="text" value="" autocomplete="off" />
+          <label class="field-label">공개 범위</label>
+          <div class="seg-row">
+            <button class="seg-btn active" type="button" data-vis="all">전체 공개</button>
+            <button class="seg-btn" type="button" data-vis="pin">팀 비밀번호</button>
+          </div>
+          <div id="castPinWrap" class="hidden">
+            <label class="field-label" for="castPin">팀 비밀번호 (4자리)</label>
+            <input id="castPin" class="field-input pin-input" type="tel" inputmode="numeric" maxlength="4" value="1234" autocomplete="off" />
+            <div class="field-hint">이 번호를 우리 팀 학부모에게만 알려 주세요.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📷 카메라</div>
+          <div class="player" id="castPreview">
+            <div class="player-pitch hidden" id="camPitch"></div>
+            <div class="cam-placeholder" id="camPlaceholder">
+              <div class="cam-big">📷</div>
+              <div id="camPlaceholderText">미리보기를 켜면 폰 카메라 화면이 여기 나와요</div>
+            </div>
+            <video id="camVideo" class="cast-video hidden" autoplay playsinline muted></video>
+            <div class="player-top hidden" id="castRecTop">
+              <span class="rec-chip"><span class="rec-dot"></span><span id="castTimer">REC 00:00</span></span>
+              <span class="viewer-chip">👀 <span id="castViewers">0</span>명</span>
+            </div>
+          </div>
+          <div class="player-bar">
+            <button class="bar-btn" type="button" id="camBtn" style="flex:1;justify-content:center;">📷 미리보기 켜기</button>
+            <button class="bar-btn" type="button" id="flipBtn">🔄 전환</button>
+          </div>
+          <div class="field-hint" id="camHint">카메라 권한이 없거나 미리보기를 지원하지 않는 화면(피클 미니앱 안)에서는 시뮬레이션 화면으로 보여드려요.</div>
+        </div>
+
+        <button class="primary-btn" type="button" id="castStartBtn">🔴 방송 시작</button>
+
+        <div class="card hidden" id="castDone" style="margin-top:11px;">
+          <div class="card-title">✅ 방송이 저장됐어요</div>
+          <div style="font-size:13px;color:var(--text-sub);line-height:1.6;"><b id="castDoneName" style="color:var(--text);">방송</b><br/>길이 <b id="castDoneLen">00:00</b> · 다시보기 목록에 올렸어요.</div>
+          <button class="bar-btn" type="button" id="goReplayBtn" style="width:100%;justify-content:center;margin-top:10px;">🎬 다시보기에서 보기</button>
+        </div>
+      </div>
+
+      <!-- 지난 경기 다시보기 -->
+      <div id="livePane-replay" class="hidden">
+        <div class="card hidden" id="replayPlayerCard" style="padding:11px;">
+          <div class="player">
+            <div class="player-pitch"></div>
+            <div class="rv-center"><button class="rv-bigplay" type="button" id="rvBigPlay">▶</button></div>
+            <div class="player-top">
+              <span class="rec-chip">🎬 다시보기</span>
+              <span class="viewer-chip" id="rvPlayerMeta">00:00</span>
+            </div>
+            <div class="player-bottom"><div class="live-score" style="font-size:12.5px;" id="rvPlayerTitle">경기 영상</div></div>
+          </div>
+          <div class="rv-controls">
+            <button class="play-btn" type="button" id="rvPlay" aria-label="재생">▶</button>
+            <div class="rv-track"><div class="rv-fill" id="rvFill"></div></div>
+            <span class="rv-time" id="rvTime">00:00 / 00:00</span>
+          </div>
+          <div class="player-bar">
+            <button class="bar-btn" type="button" id="rvSaveBtn" style="flex:1;justify-content:center;">⬇ 영상 저장</button>
+            <button class="bar-btn" type="button" id="rvCloseBtn">✕ 닫기</button>
+          </div>
+        </div>
+        <div class="replay-list" id="replayList"></div>
+        <div class="field-hint" style="margin-top:2px;">자동 저장된 경기 영상 목록이에요. 실제 연동 후에는 Cloudflare Stream에 저장된 영상을 불러옵니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 종목 준비 중 -->
+  <section id="stepSoon" class="wizard-screen hidden" style="justify-content:center;">
+    <div style="text-align:center;">
+      <div class="soon-em" id="soonEm">⚾</div>
+      <h1 class="step-title" style="margin-bottom:10px;"><span id="soonName">야구</span> 원정 가이드는<br/>준비 중이에요</h1>
+      <p style="font-size:14px;color:var(--text-sub);line-height:1.65;margin:0 0 20px;">현재 오픈 준비 중이에요.<br/>먼저 <b style="color:var(--text);">⚽ 축구</b>로 체험해 보세요.</p>
+      <button class="primary-btn" type="button" id="goSoccerBtn">⚽ 축구로 바로 보기</button>
+    </div>
+    <div class="sport-foot">다른 종목은 대회 일정·구장·주변 맛집 데이터가 준비되는 대로 열어 드릴게요. 원하시면 지금 바로 조사해서 추가해 드릴 수도 있어요.</div>
   </section>
 </main>
 
@@ -818,29 +1212,67 @@ const TOPIC_TITLES = {
   stay: "🏨 대회장 근처 숙박시설은 어디가 좋을까?",
   food: "🍚 주변 식당·카페는 어디 있을까?",
   pack: "🎒 원정 준비물은 뭐가 필요할까?",
-  tip: "💡 이 구장 현장 팁이 궁금해요"
+  tip: "💡 이 구장 현장 팁이 궁금해요",
+  live: "📺 실시간 중계 · 다시보기"
 };
 
-const state = { step: 1, regionQuery: "", age: "U10", selectedId: null, topic: "matches", foodFilter: "전체" };
+const state = { step: 0, sport: "soccer", regionQuery: "", age: "U10", selectedId: null, topic: "matches", foodFilter: "전체" };
+
+const STEP_IDS = ["step0", "step1", "step2", "step3", "step4", "step5"];
+const STEP_DOT = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 };
+const SPORTS = {
+  soccer: { name: "축구", em: "⚽" },
+  baseball: { name: "야구", em: "⚾" },
+  basketball: { name: "농구", em: "🏀" },
+  swimming: { name: "수영", em: "🏊" },
+  tennis: { name: "테니스", em: "🎾" },
+  badminton: { name: "배드민턴", em: "🏸" }
+};
 
 function showStep(n) {
   state.step = n;
-  ["step1","step2","step3","step4","step5"].forEach((id, i) => {
-    document.getElementById(id).classList.toggle("hidden", i + 1 !== n);
-  });
+  STEP_IDS.forEach(id => document.getElementById(id).classList.toggle("hidden", id !== "step" + n));
+  document.getElementById("stepSoon").classList.add("hidden");
+  if (n !== 5) closeLiveIfOpen();
   const backBtn = document.getElementById("backBtn");
-  const labels = { 2: "← 지역 다시 입력", 3: "← 연령 다시 고르기", 4: "← 대회 다시 고르기", 5: "← 다른 질문 보기" };
-  if (n > 1) {
+  const labels = { 1: "← 종목 다시 고르기", 2: "← 지역 다시 입력", 3: "← 연령 다시 고르기", 4: "← 대회 다시 고르기", 5: "← 다른 질문 보기" };
+  if (n > 0) {
     backBtn.classList.remove("hidden");
     backBtn.textContent = labels[n];
   } else {
     backBtn.classList.add("hidden");
   }
-  document.querySelectorAll("#stepDots .dot").forEach((d, i) => d.classList.toggle("active", i + 1 === n));
+  document.querySelectorAll("#stepDots .dot").forEach((d, i) => d.classList.toggle("active", i === STEP_DOT[n]));
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-document.getElementById("backBtn").addEventListener("click", () => showStep(state.step - 1));
+function showSoon(key) {
+  const s = SPORTS[key] || SPORTS.baseball;
+  STEP_IDS.forEach(id => document.getElementById(id).classList.add("hidden"));
+  document.getElementById("stepSoon").classList.remove("hidden");
+  document.getElementById("soonEm").textContent = s.em;
+  document.getElementById("soonName").textContent = s.name;
+  const backBtn = document.getElementById("backBtn");
+  backBtn.classList.remove("hidden");
+  backBtn.textContent = "← 종목 다시 고르기";
+  document.querySelectorAll("#stepDots .dot").forEach((d, i) => d.classList.toggle("active", i === 0));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".sport-card").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.sport;
+    state.sport = key;
+    if (key === "soccer") showStep(1);
+    else showSoon(key);
+  });
+});
+document.getElementById("goSoccerBtn").addEventListener("click", () => { state.sport = "soccer"; showStep(1); });
+
+document.getElementById("backBtn").addEventListener("click", () => {
+  if (!document.getElementById("stepSoon").classList.contains("hidden")) { showStep(0); return; }
+  showStep(Math.max(0, state.step - 1));
+});
 
 const regionInput = document.getElementById("regionInput");
 const nextBtn = document.getElementById("nextBtn");
@@ -924,9 +1356,10 @@ function openStep5() {
   document.getElementById("step5Title").textContent = TOPIC_TITLES[state.topic];
   document.getElementById("step5Sub").textContent = `${t.name} · ${state.age}`;
 
-  ["matches","stay","food","pack","tip"].forEach(k => {
+  ["matches","stay","food","pack","tip","live"].forEach(k => {
     document.getElementById("topic-" + k).classList.toggle("hidden", k !== state.topic);
   });
+  if (state.topic !== "live") closeLiveIfOpen();
 
   if (state.topic === "matches") {
     document.getElementById("mDate").textContent = t.shortDate;
@@ -944,6 +1377,8 @@ function openStep5() {
     syncPack();
   } else if (state.topic === "tip") {
     document.getElementById("tipBody").textContent = t.tip;
+  } else if (state.topic === "live") {
+    initLivePane(t);
   }
   showStep(5);
 }
@@ -991,6 +1426,397 @@ document.querySelectorAll(".check-item .check-toggle").forEach(btn => {
     syncPack();
   });
 });
+
+/* ================= 📺 실시간 중계 · 다시보기 (시안) ================= */
+const REPLAYS = [
+  { id: "r1", name: "THE FIELD CUP U10 조별리그 1차전", date: "2026.12.19 (토)", len: "38:40", tag: "대구" },
+  { id: "r2", name: "보은 동계 스토브리그 U10 2차전", date: "2026.12.13 (일)", len: "42:15", tag: "보은" },
+  { id: "r3", name: "금산 동계 스토브리그 U10 3차전", date: "2026.12.06 (일)", len: "45:02", tag: "금산" }
+];
+
+const LIVE = {
+  tab: "watch", vis: "all", casting: false, camOn: false, facing: "environment",
+  stream: null, timer: null, secs: 0, viewers: 0, recorded: [], mounted: false,
+  rv: { id: null, playing: false, pct: 0, tick: null }
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function mmss(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function lenSecs(str) {
+  const p = String(str).split(":");
+  return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
+}
+function todayLabel() {
+  const d = new Date();
+  return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0") + " (" + "일월화수목금토"[d.getDay()] + ")";
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function initLivePane(t) {
+  LIVE.mounted = true;
+  document.getElementById("liveVenue").textContent = t.pitch;
+  document.getElementById("liveHome").textContent = "경산 " + state.age;
+  document.getElementById("liveAway").textContent = "상대 " + state.age;
+  document.getElementById("castVenue").value = t.pitch;
+  renderReplays();
+  switchLiveTab("watch");
+}
+
+function closeLiveIfOpen() {
+  if (LIVE.mounted) leaveLive();
+}
+
+function leaveLive() {
+  if (LIVE.casting) stopCast();
+  else stopCam();
+  pauseReplay();
+  LIVE.mounted = false;
+}
+
+function switchLiveTab(tab) {
+  LIVE.tab = tab;
+  document.querySelectorAll(".live-tab").forEach(b => b.classList.toggle("active", b.dataset.ltab === tab));
+  ["watch", "cast", "replay"].forEach(k => document.getElementById("livePane-" + k).classList.toggle("hidden", k !== tab));
+  if (tab !== "cast" && LIVE.camOn && !LIVE.casting) stopCam();
+  if (tab !== "replay") pauseReplay();
+}
+
+/* ---------- 라이브 시청 ---------- */
+function toggleFs() {
+  const el = document.querySelector("#livePane-watch .player");
+  if (!el) return;
+  if (!document.fullscreenElement && el.requestFullscreen) {
+    el.requestFullscreen().catch(() => toast("이 화면에서는 전체화면을 켤 수 없어요 (시안)"));
+  } else if (document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  } else {
+    toast("전체화면은 실제 송출 연동 후 켜져요 (시안)");
+  }
+}
+
+async function shareLive() {
+  const url = location.href;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "유소년 스포츠 원정 가이드 · 라이브", text: "우리 팀 경기 라이브 시청 링크", url });
+      return;
+    } catch (e) { /* 사용자가 취소했거나 미지원 */ }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("시청 링크를 복사했어요 (시안)");
+  } catch (e) {
+    toast("공유 링크는 실제 송출 연동 후 켜져요 (시안)");
+  }
+}
+
+function checkLock() {
+  const input = document.getElementById("lockInput");
+  const err = document.getElementById("lockErr");
+  if (input.value.trim() === "1234") {
+    document.getElementById("lockForm").classList.add("hidden");
+    document.getElementById("lockDone").classList.remove("hidden");
+    err.classList.add("hidden");
+    toast("팀 비밀번호 확인 완료 · 우리 팀 방송을 볼 수 있어요");
+  } else {
+    err.classList.remove("hidden");
+    input.focus();
+  }
+}
+
+/* ---------- 현장 방송 ---------- */
+function stopStream() {
+  if (LIVE.stream) {
+    LIVE.stream.getTracks().forEach(tr => tr.stop());
+    LIVE.stream = null;
+  }
+}
+
+function stopCam() {
+  stopStream();
+  LIVE.camOn = false;
+  const video = document.getElementById("camVideo");
+  video.srcObject = null;
+  video.classList.add("hidden");
+  document.getElementById("camPlaceholder").classList.remove("hidden");
+  document.getElementById("camPitch").classList.toggle("hidden", !LIVE.casting);
+  document.getElementById("camPlaceholderText").textContent = LIVE.casting
+    ? "시뮬레이션 송출 화면 · Cloudflare Stream 연동 후 실제 카메라 영상이 나갑니다"
+    : "미리보기를 켜면 폰 카메라 화면이 여기 나와요";
+  document.getElementById("camBtn").textContent = "📷 미리보기 켜기";
+  document.getElementById("camHint").textContent = "카메라 권한이 없거나 미리보기를 지원하지 않는 화면(피클 미니앱 안)에서는 시뮬레이션 화면으로 보여드려요.";
+}
+
+function camFallback(msg, showPitch) {
+  LIVE.camOn = false;
+  const video = document.getElementById("camVideo");
+  video.srcObject = null;
+  video.classList.add("hidden");
+  document.getElementById("camPlaceholder").classList.remove("hidden");
+  document.getElementById("camPitch").classList.toggle("hidden", !showPitch);
+  document.getElementById("camPlaceholderText").textContent = msg;
+  document.getElementById("camBtn").textContent = "📷 미리보기 다시 시도";
+}
+
+async function startCam() {
+  const video = document.getElementById("camVideo");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    camFallback("이 화면에서는 카메라를 열 수 없어 시뮬레이션으로 보여드려요.", LIVE.casting);
+    return;
+  }
+  try {
+    stopStream();
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: LIVE.facing === "user" ? "user" : { ideal: "environment" } },
+      audio: false
+    });
+    LIVE.stream = stream;
+    LIVE.camOn = true;
+    video.srcObject = stream;
+    video.classList.remove("hidden");
+    video.play().catch(() => {});
+    document.getElementById("camPlaceholder").classList.add("hidden");
+    document.getElementById("camPitch").classList.add("hidden");
+    document.getElementById("camBtn").textContent = "📷 미리보기 끄기";
+    document.getElementById("camHint").textContent = "폰 카메라 화면이 그대로 미리보기로 나와요. 실제 송출은 Cloudflare Stream 연동 후 켜집니다.";
+  } catch (e) {
+    camFallback("카메라를 열 수 없어 시뮬레이션 화면으로 보여드려요. (권한 거부 또는 미지원)", LIVE.casting);
+  }
+}
+
+function toggleCam() {
+  if (LIVE.camOn) {
+    stopCam();
+    return;
+  }
+  startCam();
+}
+
+function flipCam() {
+  LIVE.facing = LIVE.facing === "environment" ? "user" : "environment";
+  if (LIVE.camOn) startCam();
+  else toast(LIVE.facing === "user" ? "전면 카메라로 설정했어요" : "후면 카메라로 설정했어요");
+}
+
+function startCast() {
+  if (LIVE.casting) { stopCast(); return; }
+  const team = document.getElementById("castTeam").value.trim();
+  if (!team) { toast("팀명을 입력해 주세요."); document.getElementById("castTeam").focus(); return; }
+  if (LIVE.vis === "pin") {
+    const pin = document.getElementById("castPin").value.trim();
+    if (!/^\d{4}$/.test(pin)) { toast("팀 비밀번호 4자리를 입력해 주세요."); document.getElementById("castPin").focus(); return; }
+  }
+  LIVE.casting = true;
+  LIVE.secs = 0;
+  LIVE.viewers = 0;
+  if (!LIVE.camOn) {
+    document.getElementById("camPitch").classList.remove("hidden");
+    document.getElementById("camPlaceholder").classList.remove("hidden");
+    document.getElementById("camPlaceholderText").textContent = "시뮬레이션 송출 화면 · Cloudflare Stream 연동 후 실제 카메라 영상이 나갑니다";
+  }
+  document.getElementById("castRecTop").classList.remove("hidden");
+  document.getElementById("castViewers").textContent = "0";
+  document.getElementById("castTimer").textContent = "REC 00:00";
+  document.getElementById("castBanner").classList.remove("hidden");
+  document.getElementById("castBannerTime").textContent = "00:00";
+  document.getElementById("castDone").classList.add("hidden");
+  const btn = document.getElementById("castStartBtn");
+  btn.textContent = "■ 방송 종료";
+  btn.classList.remove("primary-btn");
+  btn.classList.add("danger-btn");
+  clearInterval(LIVE.timer);
+  LIVE.timer = setInterval(() => {
+    LIVE.secs += 1;
+    const t = mmss(LIVE.secs);
+    document.getElementById("castTimer").textContent = "REC " + t;
+    document.getElementById("castBannerTime").textContent = t;
+    if (LIVE.secs % 4 === 0 && LIVE.viewers < 14) {
+      LIVE.viewers += 1 + (Math.random() < 0.3 ? 1 : 0);
+    }
+    document.getElementById("castViewers").textContent = String(LIVE.viewers);
+  }, 1000);
+  toast("방송을 시작했어요 · 시안이라 실제 송출은 안 됩니다");
+}
+
+function stopCast() {
+  if (!LIVE.casting) return;
+  LIVE.casting = false;
+  clearInterval(LIVE.timer);
+  LIVE.timer = null;
+  const team = document.getElementById("castTeam").value.trim() || "우리 팀";
+  const venue = document.getElementById("castVenue").value.trim();
+  const len = mmss(Math.max(LIVE.secs, 1));
+  const item = {
+    id: "rec" + Date.now(),
+    name: team + " 라이브" + (venue ? " · " + venue : ""),
+    date: todayLabel(),
+    len: len,
+    tag: LIVE.vis === "pin" ? "팀 공개" : "전체 공개",
+    fresh: true
+  };
+  LIVE.recorded.unshift(item);
+  renderReplays();
+  document.getElementById("castRecTop").classList.add("hidden");
+  document.getElementById("castBanner").classList.add("hidden");
+  document.getElementById("castViewers").textContent = "0";
+  const btn = document.getElementById("castStartBtn");
+  btn.textContent = "🔴 방송 시작";
+  btn.classList.remove("danger-btn");
+  btn.classList.add("primary-btn");
+  document.getElementById("castDoneName").textContent = item.name;
+  document.getElementById("castDoneLen").textContent = len;
+  document.getElementById("castDone").classList.remove("hidden");
+  stopCam();
+  toast("방송이 끝나고 다시보기에 저장됐어요 (시안)");
+}
+
+/* ---------- 다시보기 ---------- */
+function replayList() {
+  return LIVE.recorded.concat(REPLAYS);
+}
+
+function renderReplays() {
+  const el = document.getElementById("replayList");
+  if (!el) return;
+  el.innerHTML = replayList().map(r => `
+    <button class="replay-item" type="button" data-rid="${esc(r.id)}">
+      <span class="replay-thumb">🎬</span>
+      <span class="replay-info">
+        <div class="replay-name">${esc(r.name)}${r.fresh ? '<span class="replay-new">NEW</span>' : ""}</div>
+        <div class="replay-meta">${esc(r.date)} · ${esc(r.len)} · ${esc(r.tag)}</div>
+      </span>
+      <span class="q-arrow">›</span>
+    </button>`).join("");
+  el.querySelectorAll(".replay-item").forEach(b => {
+    b.addEventListener("click", () => openReplay(b.dataset.rid));
+  });
+}
+
+function openReplay(id) {
+  const r = replayList().find(x => x.id === id);
+  if (!r) return;
+  pauseReplay();
+  LIVE.rv.id = id;
+  LIVE.rv.pct = 0;
+  const card = document.getElementById("replayPlayerCard");
+  card.classList.remove("hidden");
+  document.getElementById("rvPlayerTitle").textContent = r.name;
+  document.getElementById("rvPlayerMeta").textContent = r.len;
+  document.getElementById("rvFill").style.width = "0%";
+  document.getElementById("rvTime").textContent = "00:00 / " + r.len;
+  document.getElementById("rvBigPlay").textContent = "▶";
+  card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function toggleReplay() {
+  const r = replayList().find(x => x.id === LIVE.rv.id);
+  if (!r) return;
+  if (LIVE.rv.playing) { pauseReplay(); return; }
+  if (LIVE.rv.pct >= 100) LIVE.rv.pct = 0;
+  LIVE.rv.playing = true;
+  document.getElementById("rvPlay").textContent = "❚❚";
+  document.getElementById("rvBigPlay").textContent = "❚❚";
+  const total = lenSecs(r.len);
+  clearInterval(LIVE.rv.tick);
+  LIVE.rv.tick = setInterval(() => {
+    LIVE.rv.pct += 0.7;
+    if (LIVE.rv.pct >= 100) {
+      LIVE.rv.pct = 100;
+      LIVE.rv.playing = false;
+      clearInterval(LIVE.rv.tick);
+      LIVE.rv.tick = null;
+      document.getElementById("rvPlay").textContent = "↺";
+      document.getElementById("rvBigPlay").textContent = "▶";
+    }
+    document.getElementById("rvFill").style.width = LIVE.rv.pct + "%";
+    document.getElementById("rvTime").textContent = mmss(total * LIVE.rv.pct / 100) + " / " + r.len;
+  }, 400);
+}
+
+function pauseReplay() {
+  LIVE.rv.playing = false;
+  clearInterval(LIVE.rv.tick);
+  LIVE.rv.tick = null;
+  const play = document.getElementById("rvPlay");
+  const big = document.getElementById("rvBigPlay");
+  if (play) play.textContent = "▶";
+  if (big) big.textContent = "▶";
+}
+
+function saveReplay() {
+  const r = replayList().find(x => x.id === LIVE.rv.id);
+  if (!r) { toast("먼저 다시볼 경기를 골라 주세요."); return; }
+  toast("‘" + r.name + "’ 저장은 연동 후 켜져요 (시안)");
+}
+
+/* ---------- 연결 ---------- */
+document.querySelectorAll(".live-tab").forEach(b => {
+  b.addEventListener("click", () => switchLiveTab(b.dataset.ltab));
+});
+document.getElementById("castBannerBtn").addEventListener("click", () => switchLiveTab("cast"));
+document.getElementById("qualitySel").addEventListener("change", e => {
+  toast("화질 · " + e.target.value + " (시안)");
+});
+document.getElementById("shareBtn").addEventListener("click", shareLive);
+document.getElementById("fsBtn").addEventListener("click", toggleFs);
+document.getElementById("lockBtn").addEventListener("click", checkLock);
+document.getElementById("lockInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkLock();
+});
+document.getElementById("lockInput").addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+  document.getElementById("lockErr").classList.add("hidden");
+});
+
+document.querySelectorAll(".seg-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    LIVE.vis = b.dataset.vis;
+    document.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b));
+    document.getElementById("castPinWrap").classList.toggle("hidden", LIVE.vis !== "pin");
+  });
+});
+document.getElementById("castPin").addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+});
+document.getElementById("camBtn").addEventListener("click", toggleCam);
+document.getElementById("flipBtn").addEventListener("click", flipCam);
+document.getElementById("castStartBtn").addEventListener("click", startCast);
+document.getElementById("goReplayBtn").addEventListener("click", () => {
+  switchLiveTab("replay");
+  if (LIVE.recorded[0]) openReplay(LIVE.recorded[0].id);
+});
+document.getElementById("rvPlay").addEventListener("click", toggleReplay);
+document.getElementById("rvBigPlay").addEventListener("click", toggleReplay);
+document.getElementById("rvSaveBtn").addEventListener("click", saveReplay);
+document.getElementById("rvCloseBtn").addEventListener("click", () => {
+  pauseReplay();
+  LIVE.rv.id = null;
+  document.getElementById("replayPlayerCard").classList.add("hidden");
+});
+
+window.addEventListener("pagehide", () => {
+  stopStream();
+  clearInterval(LIVE.timer);
+  clearInterval(LIVE.rv.tick);
+});
+
+renderReplays();
 </script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
