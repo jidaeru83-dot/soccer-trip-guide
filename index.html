@@ -1522,17 +1522,8 @@ function toggleFs() {
   }
 }
 
-async function shareLive() {
-  const url = location.href;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: "유소년 스포츠 원정 가이드 · 라이브", text: "우리 팀 경기 라이브 시청 링크", url: url });
-      return;
-    } catch (e) {
-      if (e && e.name === "AbortError") return;
-    }
-  }
-  document.getElementById("shareUrl").textContent = url;
+function shareLive() {
+  document.getElementById("shareUrl").textContent = location.href;
   document.getElementById("shareBox").classList.remove("hidden");
   toast("시청 링크를 열었어요 · 길게 눌러 복사하세요 (시안)");
 }
